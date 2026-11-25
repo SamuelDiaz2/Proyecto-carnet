@@ -239,12 +239,11 @@
    ========================================================================== */
 .modal-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
+    inset: 0;
+    width: 100%;
     height: 100vh;
-    background-color: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(4px);
+    height: 100dvh;
+    background-color: rgba(15, 23, 42, 0.62);
     z-index: 1050;
     display: flex;
     justify-content: center;
@@ -258,6 +257,7 @@
     width: 100%;
     max-width: 650px;
     max-height: 90vh;
+    max-height: 90dvh;
     border-radius: 20px;
     display: flex;
     flex-direction: column;
@@ -315,10 +315,14 @@
 
 .modal-body-scroll {
     padding: 20px 24px;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 24px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
 }
 
 .modal-patient-info {
@@ -870,20 +874,14 @@
 ========================================= */
 .historial-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(15, 23, 42, 0.6);
-    /* Fondo oscuro semitransparente */
-    backdrop-filter: blur(4px);
-    /* Efecto difuminado moderno */
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.62);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
     padding: 20px;
-    animation: fadeIn 0.3s ease-out;
+    animation: fadeIn 0.2s ease-out;
 }
 
 .historial-modal {
@@ -949,6 +947,12 @@
 .historial-contenido {
     padding: 24px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scroll-behavior: auto !important;
+    transform: translateZ(0);
+    will-change: scroll-position;
+    contain: content;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -998,15 +1002,9 @@
     background-color: #ffffff;
     border: 1px solid #e2e8f0;
     border-left: 4px solid #3b82f6;
-    /* Acento azul a la izquierda */
     border-radius: 8px;
     padding: 16px;
     transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.historial-registro-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .historial-registro-item strong {

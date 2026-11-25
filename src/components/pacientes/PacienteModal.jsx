@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import HistorialRegistros from './HistorialRegistros';
 import RegistroAtencion from "./RegistroAtencion";
 import ReasignacionModal from "./ReasignacionModal";
@@ -26,9 +26,24 @@ export default function PacienteModal({
     reassignando,
     handleReasignarPaciente,
 }) {
+    const modalAbierto = Boolean(pacienteSeleccionado);
+
+    useEffect(() => {
+        if (!modalAbierto) return;
+
+        const overflowAnterior = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow = overflowAnterior;
+        };
+    }, [modalAbierto]);
+
     const [mostrarHistorial, setMostrarHistorial] = useState(false);
 
     if (!pacienteSeleccionado) return null;
+
+
 
     return (
         <div

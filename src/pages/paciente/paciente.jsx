@@ -1,6 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-
-import SideMenu from "../../components/side-menu/side-menu.jsx";
 import FormularioEvolucion from "../../components/FormularioEvolucion/FormularioEvolucion.jsx";
 import PacienteCard from "../../components/pacientes/PacienteCard";
 import PacienteModal from "../../components/pacientes/PacienteModal";
@@ -11,8 +9,8 @@ import { obtenerProfesionales } from "../../services/profesionalesService";
 import { contarEvolucionesPaciente } from "../../services/evolucionesService";
 import { coincideProfesionCita } from "../../utils/filterServices.js";
 
-// Ajusta esta ruta si paciente.css permanece en otra carpeta.
 import "./paciente.css";
+import BottomNav from "../../components/side-menu/BottomNav.jsx";
 
 function Pacientes() {
     const {
@@ -37,7 +35,6 @@ function Pacientes() {
         setProfesionalesAsignados,
     } = usePacientes();
 
-    const [menuAbierto, setMenuAbierto] = useState(false);
 
     const [citaAtendiendo, setCitaAtendiendo] = useState(null);
 
@@ -407,24 +404,7 @@ function Pacientes() {
 
     return (
         <div className="pacientes-page-container">
-            <button
-                className="hamburger-btn"
-                onClick={() => setMenuAbierto(!menuAbierto)}
-            >
-                {menuAbierto ? "✕" : "☰"}
-            </button>
-
-            <div
-                className={`sidebar-wrapper ${menuAbierto ? "abierto" : ""
-                    }`}
-            >
-                <div
-                    className="sidebar-overlay"
-                    onClick={() => setMenuAbierto(false)}
-                />
-
-                <SideMenu />
-            </div>
+            <BottomNav />
 
             <div className="pacientes-main-layout">
                 <header className="pacientes-header">

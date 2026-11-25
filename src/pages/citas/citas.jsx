@@ -2,9 +2,9 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { supabase } from '../../lib/supabaseClient.js';
 import { db } from '../../lib/firebaseConfig.js';
 import { doc, getDoc } from 'firebase/firestore';
-import SideMenu from '../../components/side-menu/side-menu.jsx';
 import { coincideProfesionCita } from '../../utils/filterServices.js';
 import './citas.css';
+import BottomNav from '../../components/side-menu/BottomNav.jsx';
 
 function CitasProfesional() {
     const [pacientes, setPacientes] = useState([]);
@@ -177,14 +177,7 @@ function CitasProfesional() {
 
     return (
         <section className="citas-section">
-            <button className="hamburger-btn" onClick={() => setMenuAbierto(!menuAbierto)} aria-label="Abrir menú">
-                {menuAbierto ? '✕' : '☰'}
-            </button>
-
-            <div className={`sidebar-wrapper ${menuAbierto ? 'abierto' : ''}`}>
-                <div className="sidebar-overlay" onClick={() => setMenuAbierto(false)}></div>
-                <SideMenu />
-            </div>
+            <BottomNav />
 
             <div className="citas-container">
                 <h2>Pacientes de {profesionUsuario || 'Especialidad'}</h2>

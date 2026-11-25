@@ -1,23 +1,13 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
-import SideMenu from "../../components/side-menu/side-menu.jsx";
 import './opciones.css';
+import BottomNav from "../../components/side-menu/BottomNav.jsx";
 
 function Opciones() {
-    const [menuAbierto, setMenuAbierto] = useState(false);
 
     return (
         <div className="opciones-container">
-            {/* Botón hamburguesa */}
-            <button className="hamburger-btn" onClick={() => setMenuAbierto(!menuAbierto)} aria-label="Abrir menú">
-                {menuAbierto ? '✕' : '☰'}
-            </button>
-
-            {/* Menú lateral */}
-            <div className={`sidebar-wrapper ${menuAbierto ? 'abierto' : ''}`}>
-                <div className="sidebar-overlay" onClick={() => setMenuAbierto(false)}></div>
-                <SideMenu />
-            </div>
+            <BottomNav />
 
             <div className="opciones-content">
                 <h1 className="opciones-title">Panel de Registro</h1>

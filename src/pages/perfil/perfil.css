@@ -1,0 +1,275 @@
+.perfil-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(125px + env(safe-area-inset-bottom, 0px)) 16px;
+    box-sizing: border-box;
+}
+
+.perfil-container {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: perfilEntrada 0.2s ease-out;
+}
+
+@keyframes perfilEntrada {
+    from {
+        opacity: 0.75;
+        transform: translate3d(0, 6px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Tarjeta Hero */
+.perfil-hero-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.perfil-avatar-wrapper {
+    margin-bottom: 12px;
+}
+
+.perfil-avatar-img,
+.perfil-avatar-fallback {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e0f2fe;
+}
+
+.perfil-avatar-fallback {
+    background: linear-gradient(135deg, #0056d2 0%, #0ea5e9 100%);
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.perfil-role-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+}
+
+.perfil-role-badge.especialista {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.perfil-role-badge.admin {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.perfil-nombre {
+    margin: 0 0 4px 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.perfil-especialidad {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0056d2;
+}
+
+.perfil-cedula {
+    background-color: #f1f5f9;
+    color: #475569;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Métricas */
+.perfil-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.perfil-stat-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+}
+
+.perfil-stat-number {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.perfil-stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Bloques de Opciones */
+.perfil-card-block {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.perfil-block-title {
+    margin: 0;
+    padding: 14px 18px 8px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #94a3b8;
+}
+
+.perfil-action-row {
+    width: 100%;
+    background: none;
+    border: none;
+    border-top: 1px solid #f1f5f9;
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.perfil-card-block>.perfil-action-row:first-child {
+    border-top: none;
+}
+
+.perfil-action-row:active {
+    background-color: #f8fafc;
+}
+
+.perfil-chevron {
+    font-size: 18px;
+    color: #94a3b8;
+    font-weight: 700;
+}
+
+/* Formulario de cambio de PIN */
+.perfil-pin-form {
+    padding: 14px 18px 18px 18px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #f8fafc;
+}
+
+.perfil-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.perfil-input-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.perfil-input-group input {
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #0f172a;
+    outline: none;
+}
+
+.perfil-input-group input:focus {
+    border-color: #0056d2;
+}
+
+.perfil-pin-msg {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.perfil-pin-msg.error {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+.perfil-pin-msg.exito {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.perfil-btn-guardar-pin {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: #0056d2;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.perfil-btn-guardar-pin:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Botón Cerrar Sesión */
+.perfil-btn-logout {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid #fecaca;
+    background-color: #fef2f2;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.perfil-btn-logout:active {
+    background-color: #fee2e2;
+    transform: scale(0.98);
+}

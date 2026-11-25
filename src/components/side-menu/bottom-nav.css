@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Contenedor Global con Bottom Nav
+   ========================================================================== */
+body.has-bottom-nav {
+    background-color: #f8fafc;
+    overflow-x: hidden;
+    touch-action: pan-y;
+}
+
+body.has-bottom-nav #root {
+    padding-bottom: 0 !important;
+    background-color: #f8fafc;
+}
+
+/* ==========================================================================
+   Bottom Navigation Bar Flotante (Estilo Cápsula)
+   ========================================================================== */
+.bottom-nav-wrapper {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    display: flex;
+    justify-content: center;
+    padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)) 14px;
+    pointer-events: none;
+    transform: translateZ(0);
+}
+
+.bottom-nav-pill {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 440px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 6px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+}
+
+.bottom-nav-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+}
+
+.bottom-nav-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 2px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #64748b;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.bottom-nav-item:active {
+    transform: scale(0.94);
+}
+
+.bottom-nav-item.active {
+    background-color: #eff6ff;
+    color: #0284c7;
+}
+
+.bottom-nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+}
+
+.bottom-nav-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Espaciado inferior dentro de cada pantalla (mismo fondo continuo)
+   ========================================================================== */
+.citas-section,
+.pacientes-page-container,
+.perfil-page,
+.carnet-container,
+.opciones-container {
+    background-color: #f8fafc;
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+
+html:has(body.has-bottom-nav),
+body.has-bottom-nav,
+body.has-bottom-nav #root {
+    background-color: #f8fafc;
+}
+
+body.has-bottom-nav #root {
+    padding-bottom: 0 !important;
+}
+
+/* Fuerza 115px de espacio real debajo del último elemento en cualquier scroll */
+.citas-container::after,
+.pacientes-main-layout::after,
+.perfil-container::after,
+.carnet-container::after,
+.citas-section::after,
+.pacientes-page-container::after,
+.perfil-page::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: calc(40px + env(safe-area-inset-bottom, 0px));
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Animaciones Horizontales al Cambiar de Pestaña
+   ========================================================================== */
+.swipe-enter-left {
+    animation: slideFromRight 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swipe-enter-right {
+    animation: slideFromLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0.7;
+        transform: translate3d(36px, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0.7;
+        transform: translate3d(-36px, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}

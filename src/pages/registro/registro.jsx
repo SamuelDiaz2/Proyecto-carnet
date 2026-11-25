@@ -2,12 +2,10 @@ import { supabase } from '../../lib/supabaseClient';
 import { useState } from 'react';
 import './registro.css';
 import emailjs from '@emailjs/browser';
-import SideMenu from '../../components/side-menu/side-menu.jsx';
+import BottomNav from '../../components/side-menu/BottomNav';
 
 function Registro() {
     const [paso, setPaso] = useState(1); // Paso actual (1, 2 o 3)
-
-    const [menuAbierto, setMenuAbierto] = useState(false);
 
     // Estado del formulario
     const [nombre, setNombre] = useState('');
@@ -97,16 +95,7 @@ function Registro() {
     return (
         <div className="register-container">
 
-            {/* Botón hamburguesa */}
-            <button className="hamburger-btn" onClick={() => setMenuAbierto(!menuAbierto)} aria-label="Abrir menú">
-                {menuAbierto ? '✕' : '☰'}
-            </button>
-
-            {/* Menú lateral */}
-            <div className={`sidebar-wrapper ${menuAbierto ? 'abierto' : ''}`}>
-                <div className="sidebar-overlay" onClick={() => setMenuAbierto(false)}></div>
-                <SideMenu />
-            </div>
+            <BottomNav />
 
             <div className="login-form">
                 <h2 className="form-title">Crear Paciente</h2>

@@ -10,6 +10,7 @@ const Profesional = lazy(() => import('./pages/profesional/profesional.jsx'));
 const Citas = lazy(() => import('./pages/citas/citas.jsx'));
 const Paciente = lazy(() => import('./pages/paciente/paciente.jsx'));
 const Registro = lazy(() => import('./pages/registro/registro.jsx'));
+const Perfil = lazy(() => import('./pages/perfil/perfil.jsx'));
 
 // Fallback de carga liviano
 const PageLoader = () => (
@@ -54,6 +55,7 @@ function App() {
               <Route path="/profesional" element={<Profesional />} />
               <Route path="/paciente" element={<ProtectedRoute sessionActive={sesionActiva}><Paciente /></ProtectedRoute>} />
               <Route path="/registro" element={<ProtectedRoute sessionActive={sesionActiva}><Registro /></ProtectedRoute>} />
+              <Route path="/perfil" element={<ProtectedRoute sessionActive={sesionActiva}><Perfil /></ProtectedRoute>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

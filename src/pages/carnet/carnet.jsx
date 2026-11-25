@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
-import SideMenu from '../../components/side-menu/side-menu.jsx';
+import BottomNav from '../../components/side-menu/BottomNav.jsx';
 import logoImg from '../../assets/logo.jpeg';
 import './carnet.css';
 
@@ -12,7 +12,6 @@ const CarnetDigital = () => {
   const [profesion, setProfesion] = useState('');
   const [fotoUrl, setFotoUrl] = useState('');
   const [cargando, setCargando] = useState(true);
-  const [menuAbierto, setMenuAbierto] = useState(false);
 
   useEffect(() => {
     const nombreLocal = localStorage.getItem("usuarioNombre");
@@ -29,25 +28,15 @@ const CarnetDigital = () => {
     setCargando(false);
   }, []);
 
-  if (cargando) return null; 
+  if (cargando) return null;
   if (!documento) return <Navigate to="/" replace />;
 
   return (
     <div className="badge-container">
-      
-      {/* Botón hamburguesa */}
-      <button className="hamburger-btn" onClick={() => setMenuAbierto(!menuAbierto)} aria-label="Abrir menú">
-        {menuAbierto ? '✕' : '☰'}
-      </button>
-
-      {/* Envoltorio del menú lateral con su capa oscura */}
-      <div className={`sidebar-wrapper ${menuAbierto ? 'abierto' : ''}`}>
-        <div className="sidebar-overlay" onClick={() => setMenuAbierto(false)}></div>
-        <SideMenu />
-      </div>
-
+      <BottomNav />
       {/* Tarjeta de carnet */}
       <div className="badge-card">
+        
         <div className="badge-header-gradient">
           <h2 className="badge-company-name">REHABILITAR-C</h2>
         </div>
