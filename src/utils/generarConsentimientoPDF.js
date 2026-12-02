@@ -1,4 +1,7 @@
 import { jsPDF } from "jspdf";
+import { Capacitor } from '@capacitor/core';
+import { Filesystem, Directory } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 // Ajusta esta ruta al archivo de tu logo (PNG o JPG)
 import logoRehabilitar from "../assets/logo.png";
 
@@ -88,7 +91,7 @@ export default async function descargarConsentimientoPDF(registroConsentimiento)
     doc.setFontSize(12);
     doc.setTextColor(15, 23, 42);
     doc.text(
-        "CONSENTIMIENTO INFORMADO TERAPIA FÍSICA",
+        "CONSENTIMIENTO INFORMADO",
         anchoPagina / 2,
         y,
         { align: "center" }
@@ -246,5 +249,32 @@ export default async function descargarConsentimientoPDF(registroConsentimiento)
     const nombreArchivo = `Consentimiento_${(datos.paciente_nombre || "Paciente")
         .trim()
         .replace(/\s+/g, "_")}.pdf`;
-    doc.save(nombreArchivo);
+
+    if (Capacitor.isNativePlatform()) {
+        try {
+            // 1. Extraer el PDF en formato Base64 usando "doc"
+            const pdfBase64 = doc.output("datauristring").split(",")[1];
+
+            // 2. Escribir el archivo en la memoria caché del móvil
+            const result = await Filesystem.writeFile({
+                path: nombreArchivo,
+                data: pdfBase64,
+                directory: Directory.Cache,
+            });
+
+            // 3. Abrir el menú nativo para compartir/guardar el archivo
+            await Share.share({
+                title: "Consentimiento Informado PDF",
+                text: `Consentimiento informado ${datos.paciente_nombre || ""}`,
+                url: result.uri,
+                dialogTitle: "Compartir o Guardar PDF",
+            });
+        } catch (error) {
+            console.error("Error al generar PDF nativo:", error);
+            alert("No se pudo generar el archivo PDF en el dispositivo.");
+        }
+    } else {
+        // 4. Comportamiento clásico para navegadores web
+        doc.save(nombreArchivo);
+    }
 }
