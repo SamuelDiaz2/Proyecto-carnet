@@ -8,6 +8,8 @@ import { obtenerPacientePorIdentificacion, actualizarProfesionalPaciente } from 
 import { obtenerProfesionales } from "../../services/profesionalesService";
 import { contarEvolucionesPaciente } from "../../services/evolucionesService";
 import { coincideProfesionCita } from "../../utils/filterServices.js";
+import { supabase } from "../../lib/supabaseClient.js";
+import ConsentimientoInformadoModal from "../../components/consentimiento/consentimientoinformadomodal.jsx";
 
 import "./paciente.css";
 import BottomNav from "../../components/side-menu/BottomNav.jsx";
@@ -48,6 +50,8 @@ function Pacientes() {
         cargando: false,
         error: null,
     });
+
+    const [consentimientoPendiente, setConsentimientoPendiente] = useState(null);
 
     const [profesionalesDisponibles, setProfesionalesDisponibles] =
         useState([]);
@@ -283,17 +287,44 @@ function Pacientes() {
                 documentoBuscado
             );
 
-            setCitaAtendiendo({
+            const payloadCita = {
                 citaId: cita ? cita.id : null,
                 pacienteId: registro.id,
                 servicio: cita ? cita.servicio : profesionUsuario,
-            });
+            };
+
+            // Verificar si el paciente ya tiene un consentimiento informado autorizado
+            const { data: consentimientos, error: errorConsentimiento } = await supabase
+                .from("evoluciones_atencion")
+                .select("id, datos_formulario")
+                .eq("paciente_id", registro.id)
+                .eq("tipo_registro", "consentimiento_informado");
+
+            if (errorConsentimiento) throw errorConsentimiento;
+
+            const yaAutorizo = (consentimientos || []).some(
+                (item) => item.datos_formulario?.decision === "autorizo"
+            );
+
+            if (yaAutorizo) {
+                // Ya firmó antes: abre directamente la evaluación
+                setCitaAtendiendo(payloadCita);
+            } else {
+                // No ha firmado: abre primero el consentimiento y guarda el destino
+                setConsentimientoPendiente({
+                    paciente: {
+                        ...registro,
+                        nombre: pacienteSeleccionado?.nombre || "",
+                        cedula: registro.identificacion || documentoBuscado,
+                    },
+                    payloadCita,
+                });
+            }
         } catch (err) {
             console.error("Error al verificar el paciente:", err);
 
             alert(
-                `No se encontró el registro del paciente: ${err.message || "Error de conexión"
-                }`
+                `No se pudo iniciar la evaluación: ${err.message || "Error de conexión"}`
             );
         } finally {
             if (cita) {
@@ -528,6 +559,22 @@ function Pacientes() {
                             setCitaAtendiendo(null);
                             setPacienteSeleccionado(null);
                             cargarCitas();
+                        }}
+                    />
+                )}
+
+                {consentimientoPendiente && (
+                    <ConsentimientoInformadoModal
+                        paciente={consentimientoPendiente.paciente}
+                        onClose={() => setConsentimientoPendiente(null)}
+                        onAutorizado={() => {
+                            const { payloadCita } = consentimientoPendiente;
+                            setConsentimientoPendiente(null);
+                            setCitaAtendiendo(payloadCita);
+                        }}
+                        onRechazado={() => {
+                            setConsentimientoPendiente(null);
+                            alert("Se registró la no autorización del paciente en el historial clínico.");
                         }}
                     />
                 )}

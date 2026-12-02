@@ -266,6 +266,31 @@
     animation: modalIn 0.2s ease-out;
 }
 
+.paciente-historial-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+}
+
+.btn-descargar-consentimiento {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #bfdbfe;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.btn-descargar-consentimiento:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 @keyframes modalIn {
     from {
         opacity: 0;

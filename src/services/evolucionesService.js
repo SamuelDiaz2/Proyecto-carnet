@@ -12,12 +12,28 @@ export const obtenerEvoluciones = async () => {
     return data || [];
 };
 
+// funcion para obtener el consentimiento informado de un paciente
+export default async function obtenerConsentimientoPaciente(pacienteId) {
+    const { data, error } = await supabase
+        .from("evoluciones_atencion")
+        .select("*")
+        .eq("paciente_id", pacienteId)
+        .eq("tipo_registro", "consentimiento_informado")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+    if (error) throw error;
+    return data;
+}
+
 // Contar los registros de un paciente.
 export const contarEvolucionesPaciente = async (pacienteId) => {
     const { count, error } = await supabase
         .from('evoluciones_atencion')
         .select('*', { count: 'exact', head: true })
-        .eq('paciente_id', pacienteId);
+        .eq('paciente_id', pacienteId)
+        .neq('tipo_registro', 'consentimiento_informado'); // Excluir registros de consentimiento informado
 
     if (error) throw error;
 
@@ -38,6 +54,7 @@ export const obtenerRegistrosPaciente = async (pacienteId) => {
             tipo_registro
         `)
         .eq('paciente_id', pacienteId)
+        .neq('tipo_registro', 'consentimiento_informado') // Excluir registros de consentimiento informado
         .order('created_at', { ascending: false });
 
     if (error) throw error;

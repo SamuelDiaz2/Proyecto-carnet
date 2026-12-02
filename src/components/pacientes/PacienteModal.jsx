@@ -4,6 +4,8 @@ import RegistroAtencion from "./RegistroAtencion";
 import ReasignacionModal from "./ReasignacionModal";
 import CitasPendientes from "./CitasPendientes";
 import CitasCompletadas from "./CitasCompletadas";
+import descargarConsentimientoPDF from "../../utils/generarConsentimientoPDF";
+import obtenerConsentimientoPaciente from "../../services/evolucionesService";
 
 export default function PacienteModal({
     pacienteSeleccionado,
@@ -40,6 +42,30 @@ export default function PacienteModal({
     }, [modalAbierto]);
 
     const [mostrarHistorial, setMostrarHistorial] = useState(false);
+    const [descargandoConsentimiento, setDescargandoConsentimiento] = useState(false);
+
+    const handleDescargarConsentimiento = async () => {
+        if (!registroPaciente?.pacienteId || descargandoConsentimiento) return;
+
+        try {
+            setDescargandoConsentimiento(true);
+            const consentimiento = await obtenerConsentimientoPaciente(
+                registroPaciente.pacienteId
+            );
+
+            if (!consentimiento) {
+                alert("Este paciente aún no tiene un consentimiento informado firmado.");
+                return;
+            }
+
+            await descargarConsentimientoPDF(consentimiento);
+        } catch (err) {
+            console.error("Error descargando consentimiento:", err);
+            alert("No se pudo generar el PDF del consentimiento informado.");
+        } finally {
+            setDescargandoConsentimiento(false);
+        }
+    };
 
     if (!pacienteSeleccionado) return null;
 
@@ -155,6 +181,19 @@ export default function PacienteModal({
                             </button>
                         )}
 
+                        {esAdmin && (
+                            <button
+                                type="button"
+                                className="btn-descargar-consentimiento"
+                                onClick={handleDescargarConsentimiento}
+                                disabled={descargandoConsentimiento}
+                            >
+                                {descargandoConsentimiento
+                                    ? "Descargando..."
+                                    : "Descargar consentimiento"}
+                            </button>
+                        )}
+
                         <div className="sesiones-counter-box">
                             <span>
                                 <strong>Sesiones Atendidas:</strong>{" "}
@@ -194,30 +233,34 @@ export default function PacienteModal({
 
 
 
-            {esAdmin && (
-                <ReasignacionModal
-                    pacienteSeleccionado={pacienteSeleccionado}
-                    registroPaciente={registroPaciente}
-                    mostrarReasignacion={mostrarReasignacion}
-                    setMostrarReasignacion={setMostrarReasignacion}
-                    profesionalesDestino={profesionalesDestino}
-                    cargandoProfesionales={cargandoProfesionales}
-                    errorProfesionales={errorProfesionales}
-                    setReintentarProfesionales={setReintentarProfesionales}
-                    profesionalDestino={profesionalDestino}
-                    setProfesionalDestino={setProfesionalDestino}
-                    reassignando={reassignando}
-                    handleReasignarPaciente={handleReasignarPaciente}
-                />
-            )}
+            {
+                esAdmin && (
+                    <ReasignacionModal
+                        pacienteSeleccionado={pacienteSeleccionado}
+                        registroPaciente={registroPaciente}
+                        mostrarReasignacion={mostrarReasignacion}
+                        setMostrarReasignacion={setMostrarReasignacion}
+                        profesionalesDestino={profesionalesDestino}
+                        cargandoProfesionales={cargandoProfesionales}
+                        errorProfesionales={errorProfesionales}
+                        setReintentarProfesionales={setReintentarProfesionales}
+                        profesionalDestino={profesionalDestino}
+                        setProfesionalDestino={setProfesionalDestino}
+                        reassignando={reassignando}
+                        handleReasignarPaciente={handleReasignarPaciente}
+                    />
+                )
+            }
 
-            {esAdmin && mostrarHistorial && (
-                <HistorialRegistros
-                    pacienteId={registroPaciente.pacienteId}
-                    paciente={pacienteSeleccionado}
-                    onCerrar={() => setMostrarHistorial(false)}
-                />
-            )}
-        </div>
+            {
+                esAdmin && mostrarHistorial && (
+                    <HistorialRegistros
+                        pacienteId={registroPaciente.pacienteId}
+                        paciente={pacienteSeleccionado}
+                        onCerrar={() => setMostrarHistorial(false)}
+                    />
+                )
+            }
+        </div >
     );
 }
