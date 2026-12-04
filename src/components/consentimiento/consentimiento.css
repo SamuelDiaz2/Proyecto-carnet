@@ -98,7 +98,7 @@
 
 .consent-grid-2 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
 }
 
@@ -106,6 +106,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
 }
 
 .consent-field label {
@@ -116,6 +117,8 @@
 
 .consent-field input,
 .consent-field select {
+    width: 100%;
+    min-width: 0;
     padding: 9px 10px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
