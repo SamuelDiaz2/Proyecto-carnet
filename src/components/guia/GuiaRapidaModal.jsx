@@ -4,30 +4,30 @@ import './guia-rapida.css';
 const PASOS_GUIA = [
     {
         etiqueta: 'Paso 1 de 4',
-        titulo: 'Tu perfil y firma digital',
+        titulo: 'Tu carnet, firma y perfil',
         descripcion:
-            'Tu firma y tus datos de cuenta de cobro ya quedaron vinculados a tu usuario.',
+            'Tu firma digital y datos de cuenta de cobro ya quedaron vinculados a tu cuenta.',
         puntos: [
-            'No necesitas volver a firmar manualmente en cada atención: tu firma se cargará sola en los documentos.',
-            'Desde la pestaña Perfil puedes consultar tus métricas y cambiar tu PIN de ingreso cuando lo necesites.',
+            'Tu firma se cargará automáticamente en los documentos; no tendrás que firmar manualmente en cada visita.',
+            'Usa la pestaña Carnet como tu identificación institucional al llegar al domicilio del paciente.',
+            'En Perfil puedes revisar tus métricas de atención y cambiar tu PIN de ingreso cuando lo necesites.',
         ],
     },
     {
         etiqueta: 'Paso 2 de 4',
-        titulo: 'Navegación rápida en la app',
+        titulo: 'Navegación y búsqueda de pacientes',
         descripcion:
-            'Muévete tocando los botones de la barra inferior o deslizando el dedo hacia los lados en cualquier pantalla.',
+            'Muévete tocando los iconos de la barra inferior o deslizando el dedo hacia los lados en cualquier pantalla.',
         puntos: [
-            'Carnet: tu identificación digital para presentar al llegar al domicilio.',
-            'Pacientes: listado completo con buscador, dirección y gestión de citas.',
-            'Mis Pacientes: resumen rápido de sesiones restantes y atendidas.',
+            'Pacientes: consulta tus citas programadas, direcciones de atención y busca usuarios por nombre o cédula.',
+            'Mis Pacientes: revisa de un vistazo cuántas sesiones completadas y pendientes tiene cada paciente asignado.',
         ],
     },
     {
         etiqueta: 'Paso 3 de 4',
-        titulo: 'Consentimiento y Evaluación inicial',
+        titulo: 'Primera cita: Consentimiento y Evaluación',
         descripcion:
-            'En la primera cita de cada paciente, la app solicitará el Consentimiento Informado antes de abrir la historia clínica.',
+            'En la valoración inicial de cada usuario, la app solicitará el Consentimiento Informado antes de abrir la historia.',
         puntos: [
             'Entra a Pacientes, selecciona al usuario y pulsa Evaluación.',
             'El paciente (o su acudiente) debe leer las condiciones, marcar Autorizo y firmar con el dedo en pantalla.',
@@ -36,12 +36,12 @@ const PASOS_GUIA = [
     },
     {
         etiqueta: 'Paso 4 de 4',
-        titulo: 'Evoluciones y descarga de PDF',
+        titulo: 'Evoluciones, historial y control de citas',
         descripcion:
-            'En las sesiones siguientes del mismo paciente entrarás directo a registrar su evolución diaria.',
+            'En las sesiones siguientes del mismo paciente entrarás directo a registrar su avance diario.',
         puntos: [
-            'Historial clínico: consulta todas las valoraciones y evoluciones en orden cronológico.',
-            'Descargar consentimiento: genera y comparte el PDF oficial firmado directamente desde la ficha del paciente.',
+            'Evoluciones: cada registro actualiza automáticamente el conteo de sesiones atendidas',
+            'Citas no realizadas: si una visita se cancela, regístralo desde la ficha del paciente para mantener tu agenda al día.',
         ],
     },
 ];
@@ -106,16 +106,14 @@ const GuiaRapidaModal = ({ onClose }) => {
                     </button>
                 </div>
 
-                {/* Barra de progreso */}
                 <div className="guia-progress-track">
                     {PASOS_GUIA.map((_, idx) => (
                         <button
                             key={idx}
                             type="button"
                             aria-label={`Ir al paso ${idx + 1}`}
-                            className={`guia-progress-segment ${
-                                idx <= pasoActual ? 'active' : ''
-                            }`}
+                            className={`guia-progress-segment ${idx <= pasoActual ? 'active' : ''
+                                }`}
                             onClick={() => setPasoActual(idx)}
                         />
                     ))}

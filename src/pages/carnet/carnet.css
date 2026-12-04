@@ -1,60 +1,175 @@
+/* ==========================================================================
+   Contenedor General (con espacio superior para el colgante e inferior para BottomNav)
+   ========================================================================== */
 .badge-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   width: 100%;
-  background-color: #f0f4f8;
-  padding: 20px 15px;
+  background: radial-gradient(circle at top, #e2e8f0 0%, #f1f5f9 60%, #f8fafc 100%);
+  padding: 105px 16px calc(115px + env(safe-area-inset-bottom, 0px)) 16px;
   box-sizing: border-box;
+  overflow-x: hidden;
 }
 
+/* ==========================================================================
+   Portacarnet Blanco Protector + Colgante y Mosquetón Metálico
+   ========================================================================== */
 .badge-card {
   width: 100%;
-  max-width: 350px;
-  height: 610px;
-  background-color: #ffffff;
-  border-radius: 32px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  max-width: 340px;
+  min-height: 550px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 30px;
+  padding: 38px 10px 10px 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow:
+    0 22px 45px rgba(15, 23, 42, 0.14),
+    0 4px 12px rgba(15, 23, 42, 0.06),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
   position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  transform-origin: top center;
+  animation: carnetBalanceo 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s ease;
 }
 
+.badge-card:active {
+  transform: rotate(-1.2deg) scale(0.99);
+}
+
+/* Ranura troquelada en el borde superior del portacarnet */
+.badge-card::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 11px;
+  border-radius: 999px;
+  background-color: #cbd5e1;
+  box-shadow:
+    inset 0 2px 4px rgba(15, 23, 42, 0.35),
+    0 1px 0 #ffffff;
+  z-index: 4;
+}
+
+/* Cintas del collar (verde/azul) + argolla y gancho metálico enganchado a la ranura */
+.badge-card::before {
+  content: '';
+  position: absolute;
+  top: -115px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 142px;
+  z-index: 5;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 142' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='strapL' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2304b046'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3ClinearGradient id='strapR' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230056d2'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3ClinearGradient id='metal' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2394a3b8'/%3E%3Cstop offset='35%25' stop-color='%23f8fafc'/%3E%3Cstop offset='65%25' stop-color='%23cbd5e1'/%3E%3Cstop offset='100%25' stop-color='%2364748b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M26 0 L64 0 L102 64 L74 68 Z' fill='url(%23strapL)'/%3E%3Cpath d='M194 0 L156 0 L118 64 L146 68 Z' fill='url(%23strapR)'/%3E%3Ccircle cx='85' cy='55' r='3.5' fill='url(%23metal)' stroke='%23475569' stroke-width='0.8'/%3E%3Ccircle cx='135' cy='55' r='3.5' fill='url(%23metal)' stroke='%23475569' stroke-width='0.8'/%3E%3Cpath d='M82 64 L138 64 C142 64 143 69 140 73 L122 86 L98 86 L80 73 C77 69 78 64 82 64 Z' stroke='url(%23metal)' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3Crect x='101' y='83' width='18' height='7' rx='3' fill='url(%23metal)' stroke='%2364748b' stroke-width='0.8'/%3E%3Crect x='104' y='90' width='12' height='8' rx='2' fill='url(%23metal)' stroke='%2364748b' stroke-width='0.8'/%3E%3Cpath d='M110 98 C100 98 97 108 99 119 C101 129 105 135 110 135 C115 135 119 129 120 120 L115 119 C114 125 112 129 110 129 C107 129 105 124 104 117 C103 109 105 104 110 104 C114 104 116 107 116 112 L121 112 C121 103 116 98 110 98 Z' fill='url(%23metal)' stroke='%23475569' stroke-width='0.9'/%3E%3Cpath d='M119 111 L125 114 L123 118 L118 116 Z' fill='%2364748b'/%3E%3C/svg%3E");
+}
+
+@keyframes carnetBalanceo {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) rotate(2.5deg);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.5deg);
+  }
+
+  75% {
+    transform: rotate(0.7deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* ==========================================================================
+   Cabecera con Onda Curva y Patrón Geométrico
+   ========================================================================== */
 .badge-header-gradient {
-  background: linear-gradient(135deg, #04b046 0%, #1982ea 100%);
-  height: 140px;
+  position: relative;
+  height: 158px;
+  border-radius: 22px 22px 0 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 160' fill='none'%3E%3Cpath d='M-20 40 Q80 10 170 55 T350 35' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='1.5'/%3E%3Cpath d='M-20 85 Q95 45 190 90 T350 70' stroke='%23ffffff' stroke-opacity='0.1' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='32' r='1.5' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='38' cy='32' r='1.5' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='28' cy='42' r='1.5' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='38' cy='42' r='1.5' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='282' cy='32' r='1.5' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='292' cy='32' r='1.5' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='282' cy='42' r='1.5' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='292' cy='42' r='1.5' fill='%23ffffff' fill-opacity='0.35'/%3E%3C/svg%3E") center/cover no-repeat,
+    linear-gradient(135deg, #9c1aff 0%, #1ab0c4 55%, #0cd255 100%);
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-top: 35px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Recorte inferior ondulado de la cabecera */
+.badge-header-gradient::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 36px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 40' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q45 38 92 20 Q160 -4 228 20 Q275 38 320 14 L320 40 L0 40 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 .badge-company-name {
   color: #ffffff;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 3.2px;
   margin: 0;
   text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
 }
 
+.badge-company-name::after {
+  content: 'CREDENCIAL PROFESIONAL';
+  display: block;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Foto / Avatar con Doble Aro
+   ========================================================================== */
 .badge-avatar-container {
   position: absolute;
-  top: 90px;
+  top: 122px;
   left: 50%;
   transform: translateX(-50%);
-  width: 115px;
-  height: 115px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
   background-color: #ffffff;
-  padding: 6px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 5px;
+  box-shadow:
+    0 10px 24px rgba(0, 86, 210, 0.18),
+    0 2px 6px rgba(15, 23, 42, 0.08);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 2;
+  z-index: 3;
+  box-sizing: border-box;
 }
 
 .badge-avatar {
@@ -62,71 +177,123 @@
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  border: 2.5px solid #0284c7;
+  box-sizing: border-box;
 }
 
+/* ==========================================================================
+   Datos Principales del Profesional
+   ========================================================================== */
 .badge-main-content {
-  margin-top: 85px;
+  background-color: #ffffff;
+  padding: 54px 20px 18px 20px;
   text-align: center;
-  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .badge-user-name {
-  font-size: 20px;
-  font-weight: 700;
-  color: #2d3748;
-  line-height: 1.3;
-  margin: 0 0 4px 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+  margin: 0 0 8px 0;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
 
 .badge-profession {
-  font-size: 13px;
-  font-weight: 600;
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
   color: #04b046;
+  background-color: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.6px;
   margin: 0 0 16px 0;
-  text-transform: capitalize;
+  text-transform: uppercase;
 }
 
 .badge-label-document {
-  font-size: 11px;
-  color: #a0aec0;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  margin: 0 0 6px 0;
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  margin: 0 0 4px 0;
   text-transform: uppercase;
 }
 
 .badge-document-number {
-  font-size: 24px;
-  font-weight: 700;
-  color: #0076df;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0056d2;
+  letter-spacing: 0.5px;
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 6px 18px;
+  border-radius: 12px;
   margin: 0;
 }
 
+/* ==========================================================================
+   Separador y Pie de Carnet con Detalles en Esquinas
+   ========================================================================== */
 .badge-divider {
-  border-top: 1px dashed #e2e8f0;
-  margin: 25px 0 0 0;
+  border: none;
+  border-top: 1px dashed #cbd5e1;
+  margin: 0;
   width: 100%;
 }
 
 .badge-footer-content {
+  position: relative;
   flex-grow: 1;
   background-color: #f8fafc;
+  border-radius: 0 0 22px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px 25px 24px;
+  padding: 16px 20px 20px 20px;
+  overflow: hidden;
+}
+
+/* Ondas decorativas sutiles en las esquinas inferiores */
+.badge-footer-content::before,
+.badge-footer-content::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  width: 64px;
+  height: 54px;
+  border-radius: 42% 58% 40% 60%;
+  pointer-events: none;
+}
+
+.badge-footer-content::before {
+  left: -22px;
+  background: linear-gradient(135deg, #04b046 0%, #10b981 100%);
+  opacity: 0.85;
+}
+
+.badge-footer-content::after {
+  right: -22px;
+  background: linear-gradient(135deg, #0056d2 0%, #0ea5e9 100%);
+  opacity: 0.85;
 }
 
 .badge-logo-container {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 180px;
+  max-width: 155px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 5px;
+  margin-top: 2px;
 }
 
 .badge-logo {
@@ -136,9 +303,11 @@
 }
 
 .badge-footer-text {
-  font-size: 11px;
-  color: #94a3b8;
-  font-weight: 500;
-  margin: 0;
+  position: relative;
+  z-index: 1;
+  font-size: 10.5px;
+  color: #64748b;
+  font-weight: 600;
+  margin: 8px 0 0 0;
   text-align: center;
 }
