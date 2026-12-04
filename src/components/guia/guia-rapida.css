@@ -1,0 +1,138 @@
+.guia-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.65);
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.guia-modal {
+    width: 100%;
+    max-width: 440px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.guia-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.guia-step-pill {
+    background-color: #eff6ff;
+    color: #0056d2;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.guia-skip-btn {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.guia-progress-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.guia-progress-segment {
+    height: 5px;
+    border: none;
+    border-radius: 999px;
+    background-color: #e2e8f0;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.guia-progress-segment.active {
+    background-color: #0056d2;
+}
+
+.guia-content h2 {
+    margin: 0 0 8px 0;
+    font-size: 19px;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.guia-desc {
+    margin: 0 0 14px 0;
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.45;
+}
+
+.guia-list {
+    margin: 0;
+    padding: 12px 14px 12px 28px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+.guia-list li::marker {
+    color: #04b046;
+    font-weight: 700;
+}
+
+.guia-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.btn-guia-prev {
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #475569;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-guia-next {
+    flex: 1;
+    max-width: 210px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: none;
+    background-color: #0056d2;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-guia-next:active,
+.btn-guia-prev:active {
+    transform: scale(0.98);
+}
