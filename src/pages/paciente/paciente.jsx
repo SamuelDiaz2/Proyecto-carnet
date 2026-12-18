@@ -6,7 +6,7 @@ import usePacientes from "../../hooks/usePacientes";
 import { cancelarCita, actualizarCitasPendientes } from "../../services/citasService";
 import { obtenerPacientePorIdentificacion, actualizarProfesionalPaciente } from "../../services/pacientesService";
 import { obtenerProfesionales } from "../../services/profesionalesService";
-import obtenerConsentimientoPaciente, { contarEvolucionesPaciente } from "../../services/evolucionesService";
+import obtenerConsentimientoPaciente from "../../services/evolucionesService";
 import { coincideProfesionCita } from "../../utils/filterServices.js";
 import { supabase } from "../../lib/supabaseClient.js";
 import ConsentimientoInformadoModal from "../../components/consentimiento/consentimientoinformadomodal.jsx";
@@ -33,6 +33,7 @@ function Pacientes() {
         miNombre,
         profesionUsuario,
         esAdmin,
+        conteoEvoluciones,
         pacientesAgrupados,
         pacientesFiltrados,
         cargarCitas,
@@ -41,9 +42,6 @@ function Pacientes() {
 
 
     const [citaAtendiendo, setCitaAtendiendo] = useState(null);
-
-    const [estadoEvaluacionPaciente, setEstadoEvaluacionPaciente] =
-        useState(null);
 
     const [registroPaciente, setRegistroPaciente] = useState({
         pacienteId: null,
@@ -119,60 +117,7 @@ function Pacientes() {
         };
 
         cargar();
-
-        // Abrir historial clínico desde el menú de la tarjeta (solo admin).
-    const handleVerHistorialTarjeta = async (paciente) => {
-        if (!esAdmin || cargandoHistorialId) return;
-
-        try {
-            setCargandoHistorialId(paciente.id);
-            const registro = await obtenerPacientePorIdentificacion(
-                paciente.identificacion
-            );
-            setHistorialDirecto({
-                pacienteId: registro.id,
-                paciente,
-            });
-        } catch (err) {
-            console.error("Error al abrir historial clínico:", err);
-            alert(
-                `No se pudo cargar el historial clínico: ${err.message || "Error de conexión"}`
-            );
-        } finally {
-            setCargandoHistorialId(null);
-        }
-    };
-
-    // Descargar consentimiento informado desde el menú de la tarjeta (solo admin).
-    const handleDescargarConsentimientoTarjeta = async (paciente) => {
-        if (!esAdmin || descargandoConsentimientoId) return;
-
-        try {
-            setDescargandoConsentimientoId(paciente.id);
-            const registro = await obtenerPacientePorIdentificacion(
-                paciente.identificacion
-            );
-            const consentimiento = await obtenerConsentimientoPaciente(
-                registro.id
-            );
-
-            if (!consentimiento) {
-                alert(
-                    "Este paciente aún no tiene un consentimiento informado firmado."
-                );
-                return;
-            }
-
-            await descargarConsentimientoPDF(consentimiento);
-        } catch (err) {
-            console.error("Error descargando consentimiento:", err);
-            alert("No se pudo generar el PDF del consentimiento informado.");
-        } finally {
-            setDescargandoConsentimientoId(null);
-        }
-    };
-
-    return () => {
+        return () => {
             activo = false;
         };
     }, [esAdmin, reintentarProfesionales]);
@@ -183,8 +128,6 @@ function Pacientes() {
 
         const verificarRegistro = async () => {
             if (!pacienteSeleccionado) {
-                setEstadoEvaluacionPaciente(null);
-
                 setRegistroPaciente({
                     pacienteId: null,
                     profesional: "",
@@ -195,8 +138,6 @@ function Pacientes() {
 
                 return;
             }
-
-            setEstadoEvaluacionPaciente(null);
 
             setRegistroPaciente({
                 pacienteId: null,
@@ -225,17 +166,10 @@ function Pacientes() {
                     error: null,
                 });
 
-                const cantidad = await contarEvolucionesPaciente(registro.id);
-
-                if (activo) {
-                    setEstadoEvaluacionPaciente(cantidad > 0);
-                }
             } catch (err) {
                 console.error("Error verificando el registro clínico:", err);
 
                 if (activo) {
-                    setEstadoEvaluacionPaciente("error");
-
                     setRegistroPaciente((prev) => ({
                         ...prev,
                         cargando: false,
@@ -373,7 +307,10 @@ function Pacientes() {
                 setConsentimientoPendiente({
                     paciente: {
                         ...registro,
-                        nombre: pacienteSeleccionado?.nombre || "",
+                        nombre:
+                            paciente.nombre ||
+                            pacienteSeleccionado?.nombre ||
+                            "",
                         cedula: registro.identificacion || documentoBuscado,
                     },
                     payloadCita,
@@ -648,6 +585,12 @@ function Pacientes() {
                                 descargandoConsentimiento={
                                     descargandoConsentimientoId === paciente.id
                                 }
+                                estadoEvaluacionPaciente={
+                                    (conteoEvoluciones[
+                                        paciente.identificacion
+                                    ] || 0) > 0
+                                }
+                                onAbrirEvaluacion={handleAbrirEvaluacion}
                             />
                         ))}
                     </div>
@@ -661,8 +604,6 @@ function Pacientes() {
                     setReintentarRegistro={setReintentarRegistro}
                     setMostrarReasignacion={setMostrarReasignacion}
                     setProfesionalDestino={setProfesionalDestino}
-                    estadoEvaluacionPaciente={estadoEvaluacionPaciente}
-                    handleAbrirEvaluacion={handleAbrirEvaluacion}
                     handleCancelarCita={handleCancelarCita}
                     actualizandoCitaId={actualizandoCitaId}
                     mostrarReasignacion={mostrarReasignacion}

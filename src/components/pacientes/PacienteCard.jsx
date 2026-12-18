@@ -1,6 +1,8 @@
 import UseAnimations from 'react-useanimations';
 import phone from 'react-useanimations/lib/phone';
 import mapPin from 'react-useanimations/lib/mapPin';
+import filePlus from 'react-useanimations/lib/filePlus';
+import trendingUp from 'react-useanimations/lib/trendingUp';
 import PacientesAcordeon from './PacientesAcordeon';
 
 export default function PacienteCard({
@@ -11,6 +13,8 @@ export default function PacienteCard({
     onDescargarConsentimiento,
     cargandoHistorial = false,
     descargandoConsentimiento = false,
+    estadoEvaluacionPaciente,
+    onAbrirEvaluacion,
 }) {
     return (
         <div className="paciente-card-item">
@@ -43,14 +47,67 @@ export default function PacienteCard({
                 </div>
 
                 <div className="paciente-stats-row">
-                    <span className="stat-badge stat-pending">
-                        ⏳ {paciente.citasPendientes.length} restantes
-                    </span>
-
                     <span className="stat-badge stat-completed">
                         ✓ {paciente.sesionesRealizadas} atendidas
                     </span>
                 </div>
+
+                {onAbrirEvaluacion && (
+                    <div className="registro-espontaneo-container">
+                        {estadoEvaluacionPaciente === null ||
+                            estadoEvaluacionPaciente === undefined ? (
+                            <p className="verificando-text">
+                                Verificando historial clínico...
+                            </p>
+                        ) : (
+                            <div className="botones-atencion-flex">
+                                <div className="atencion-action">
+                                    <button
+                                        type="button"
+                                        disabled={estadoEvaluacionPaciente}
+                                        onClick={() =>
+                                            onAbrirEvaluacion(paciente)
+                                        }
+                                        className={`btn-atencion ${estadoEvaluacionPaciente
+                                                ? "btn-atencion-disabled"
+                                                : "btn-evaluar"
+                                            }`}
+                                        aria-label="Registrar evaluación"
+                                    >
+                                        <UseAnimations
+                                            animation={filePlus}
+                                            size={32}
+                                            strokeColor="currentColor"
+                                        />
+                                    </button>
+                                    <span>Evaluación</span>
+                                </div>
+
+                                <div className="atencion-action">
+                                    <button
+                                        type="button"
+                                        disabled={!estadoEvaluacionPaciente}
+                                        onClick={() =>
+                                            onAbrirEvaluacion(paciente)
+                                        }
+                                        className={`btn-atencion ${!estadoEvaluacionPaciente
+                                                ? "btn-atencion-disabled"
+                                                : "btn-evolucionar"
+                                            }`}
+                                        aria-label="Registrar evolución"
+                                    >
+                                        <UseAnimations
+                                            animation={trendingUp}
+                                            size={32}
+                                            strokeColor="currentColor"
+                                        />
+                                    </button>
+                                    <span>Evolución</span>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                )}
 
                 <button
                     type="button"

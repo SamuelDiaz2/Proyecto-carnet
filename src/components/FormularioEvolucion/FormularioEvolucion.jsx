@@ -29,7 +29,8 @@ function FormularioEvolucion({ citaId, pacienteId, profesion, onCerrar, onGuarda
                 const { count, error } = await supabase
                     .from('evoluciones_atencion')
                     .select('*', { count: 'exact', head: true })
-                    .eq('paciente_id', pacienteId);
+                    .eq('paciente_id', pacienteId)
+                    .neq('tipo_registro', 'consentimiento_informado');
 
                 if (error) throw error;
 

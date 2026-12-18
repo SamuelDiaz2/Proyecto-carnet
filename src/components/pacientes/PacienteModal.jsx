@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react';
 import HistorialRegistros from './HistorialRegistros';
-import RegistroAtencion from "./RegistroAtencion";
 import ReasignacionModal from "./ReasignacionModal";
 import CitasPendientes from "./CitasPendientes";
 import CitasCompletadas from "./CitasCompletadas";
-import descargarConsentimientoPDF from "../../utils/generarConsentimientoPDF";
-import obtenerConsentimientoPaciente from "../../services/evolucionesService";
+import { obtenerRegistrosPaciente } from "../../services/evolucionesService";
 
 export default function PacienteModal({
     pacienteSeleccionado,
@@ -15,8 +13,6 @@ export default function PacienteModal({
     setReintentarRegistro,
     setMostrarReasignacion,
     setProfesionalDestino,
-    estadoEvaluacionPaciente,
-    handleAbrirEvaluacion,
     handleCancelarCita,
     actualizandoCitaId,
     mostrarReasignacion,
@@ -42,30 +38,119 @@ export default function PacienteModal({
     }, [modalAbierto]);
 
     const [mostrarHistorial, setMostrarHistorial] = useState(false);
-    const [descargandoConsentimiento, setDescargandoConsentimiento] = useState(false);
+    const [registrosRecientes, setRegistrosRecientes] = useState([]);
+    const [cargandoRegistros, setCargandoRegistros] = useState(false);
+    const [errorRegistros, setErrorRegistros] = useState(null);
+    const [reintentarRegistros, setReintentarRegistros] = useState(0);
 
-    const handleDescargarConsentimiento = async () => {
-        if (!registroPaciente?.pacienteId || descargandoConsentimiento) return;
+    useEffect(() => {
+        const pacienteId = registroPaciente?.pacienteId;
 
-        try {
-            setDescargandoConsentimiento(true);
-            const consentimiento = await obtenerConsentimientoPaciente(
-                registroPaciente.pacienteId
+        if (!modalAbierto || !pacienteId) {
+            setRegistrosRecientes([]);
+            setCargandoRegistros(
+                Boolean(modalAbierto && registroPaciente?.cargando)
             );
-
-            if (!consentimiento) {
-                alert("Este paciente aún no tiene un consentimiento informado firmado.");
-                return;
-            }
-
-            await descargarConsentimientoPDF(consentimiento);
-        } catch (err) {
-            console.error("Error descargando consentimiento:", err);
-            alert("No se pudo generar el PDF del consentimiento informado.");
-        } finally {
-            setDescargandoConsentimiento(false);
+            setErrorRegistros(null);
+            return;
         }
+
+        let activo = true;
+
+        const cargarRegistros = async () => {
+            try {
+                setCargandoRegistros(true);
+                setErrorRegistros(null);
+
+                const registros = await obtenerRegistrosPaciente(pacienteId);
+
+                if (activo) {
+                    setRegistrosRecientes([
+                        registros.find(
+                            (registro) =>
+                                registro.tipo_registro === "evaluacion_inicial"
+                        ),
+                        registros.find(
+                            (registro) =>
+                                registro.tipo_registro ===
+                                "evolucion_seguimiento"
+                        ),
+                    ].filter(Boolean));
+                }
+            } catch (err) {
+                console.error("Error al cargar los registros recientes:", err);
+
+                if (activo) {
+                    setErrorRegistros(
+                        "No se pudieron cargar las últimas notas clínicas."
+                    );
+                }
+            } finally {
+                if (activo) setCargandoRegistros(false);
+            }
+        };
+
+        cargarRegistros();
+
+        return () => {
+            activo = false;
+        };
+    }, [modalAbierto, registroPaciente?.pacienteId, reintentarRegistros]);
+
+    const resumirRegistro = (registro) => {
+        const datos = registro.datos_formulario || {};
+        const clavesPreferidas =
+            registro.tipo_registro === "evaluacion_inicial"
+                ? [
+                    "motivo_consulta",
+                    "tf_motivo_consulta",
+                    "plan_tratamiento",
+                    "tf_plan_tratamiento",
+                    "diagnostico",
+                    "tf_diagnostico",
+                ]
+                : [
+                    "evolucion",
+                    "observaciones_clinicas",
+                    "cumplimiento",
+                    "compromiso",
+                ];
+        const campos = clavesPreferidas
+            .filter((clave) => datos[clave])
+            .map((clave) => ({
+                etiqueta: clave
+                    .replace(/^tf_/, "")
+                    .replace(/_/g, " ")
+                    .replace(/^./, (letra) => letra.toUpperCase()),
+                valor: String(datos[clave]).slice(0, 280),
+            }));
+
+        if (campos.length === 0) {
+            Object.entries(datos)
+                .filter(
+                    ([clave, valor]) =>
+                        valor &&
+                        typeof valor === "string" &&
+                        !/firma|hora|nombre_paciente|identificacion|fecha_nacimiento/i.test(
+                            clave
+                        )
+                )
+                .slice(0, 2)
+                .forEach(([clave, valor]) => {
+                    campos.push({
+                        etiqueta: clave.replace(/_/g, " "),
+                        valor: valor.slice(0, 280),
+                    });
+                });
+        }
+
+        return campos.slice(0, 2);
     };
+
+    const formatearFechaRegistro = (fecha) =>
+        fecha
+            ? new Date(fecha).toLocaleString("es-CO")
+            : "Fecha no disponible";
 
     if (!pacienteSeleccionado) return null;
 
@@ -169,31 +254,6 @@ export default function PacienteModal({
                             </div>
                         )}
 
-
-                        {esAdmin && (
-                            <button
-                                type="button"
-                                className="btn-historial-clinico"
-                                onClick={() => setMostrarHistorial(true)}
-                            >
-                                <span>📋</span>
-                                <span>Historial clínico</span>
-                            </button>
-                        )}
-
-                        {esAdmin && (
-                            <button
-                                type="button"
-                                className="btn-descargar-consentimiento"
-                                onClick={handleDescargarConsentimiento}
-                                disabled={descargandoConsentimiento}
-                            >
-                                {descargandoConsentimiento
-                                    ? "Descargando..."
-                                    : "Descargar consentimiento"}
-                            </button>
-                        )}
-
                         <div className="sesiones-counter-box">
                             <span>
                                 <strong>Sesiones Atendidas:</strong>{" "}
@@ -201,12 +261,78 @@ export default function PacienteModal({
                             </span>
                         </div>
 
-                        <RegistroAtencion
-                            estadoEvaluacionPaciente={estadoEvaluacionPaciente}
-                            setReintentarRegistro={setReintentarRegistro}
-                            handleAbrirEvaluacion={handleAbrirEvaluacion}
-                            pacienteSeleccionado={pacienteSeleccionado}
-                        />
+                        <section className="registros-recientes">
+                            <h3>Últimos registros clínicos</h3>
+
+                            {cargandoRegistros ||
+                            (modalAbierto &&
+                                (registroPaciente?.cargando ||
+                                    (!registroPaciente?.pacienteId &&
+                                        !registroPaciente?.error))) ? (
+                                <p>Cargando últimas notas...</p>
+                            ) : errorRegistros || registroPaciente?.error ? (
+                                <div className="registros-recientes-error">
+                                    <p>
+                                        {errorRegistros ||
+                                            "No se pudo consultar el registro del paciente."}
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            if (registroPaciente?.error) {
+                                                setReintentarRegistro(
+                                                    (prev) => prev + 1
+                                                );
+                                            } else {
+                                                setReintentarRegistros(
+                                                    (prev) => prev + 1
+                                                );
+                                            }
+                                        }}
+                                    >
+                                        Reintentar
+                                    </button>
+                                </div>
+                            ) : registrosRecientes.length === 0 ? (
+                                <p>
+                                    Este paciente todavía no tiene evaluaciones
+                                    ni evoluciones registradas.
+                                </p>
+                            ) : (
+                                <div className="registros-recientes-lista">
+                                    {registrosRecientes.map((registro) => (
+                                        <article
+                                            key={registro.id}
+                                            className="registro-reciente-item"
+                                        >
+                                            <div className="registro-reciente-encabezado">
+                                                <strong>
+                                                    {registro.tipo_registro ===
+                                                    "evaluacion_inicial"
+                                                        ? "Evaluación inicial"
+                                                        : "Evolución de seguimiento"}
+                                                </strong>
+                                                <small>
+                                                    {formatearFechaRegistro(
+                                                        registro.created_at
+                                                    )}
+                                                </small>
+                                            </div>
+                                            {resumirRegistro(registro).map(
+                                                (campo) => (
+                                                    <p key={campo.etiqueta}>
+                                                        <strong>
+                                                            {campo.etiqueta}:
+                                                        </strong>{" "}
+                                                        {campo.valor}
+                                                    </p>
+                                                )
+                                            )}
+                                        </article>
+                                    ))}
+                                </div>
+                            )}
+                        </section>
                     </div>
 
                     <CitasPendientes
