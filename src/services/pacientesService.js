@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabaseClient';
 export const obtenerPacientes = async () => {
     const { data, error } = await supabase
         .from('pacientes')
-        .select('id, numero_identificacion, profesional, servicio_principal');
+        .select('id, tipo_identificacion, numero_identificacion, profesional, servicio_principal');
 
     if (error) throw error;
 

@@ -13,6 +13,7 @@ import {
 export default function usePacientes() {
     const [citas, setCitas] = useState([]);
     const [profesionalesAsignados, setProfesionalesAsignados] = useState({});
+    const [tiposIdentificacion, setTiposIdentificacion] = useState({});
     const [conteoEvoluciones, setConteoEvoluciones] = useState({});
 
     const [loading, setLoading] = useState(true);
@@ -61,8 +62,9 @@ export default function usePacientes() {
                     (conteoPorPaciente[pacienteId] || 0) + 1;
             });
 
-            // Relacionar pacientes con sus profesionales y evoluciones
+            // Relacionar pacientes con sus profesionales, tipo de documento y evoluciones
             const mapaProfesionales = {};
+            const mapaTiposIdentificacion = {};
             const mapaEvoluciones = {};
 
             pacientesData.forEach((paciente) => {
@@ -75,12 +77,18 @@ export default function usePacientes() {
                 mapaProfesionales[documento] =
                     paciente.profesional || '';
 
+                if (paciente.tipo_identificacion) {
+                    mapaTiposIdentificacion[documento] =
+                        paciente.tipo_identificacion;
+                }
+
                 mapaEvoluciones[documento] =
                     conteoPorPaciente[paciente.id] || 0;
             });
 
             setCitas(citasData);
             setProfesionalesAsignados(mapaProfesionales);
+            setTiposIdentificacion(mapaTiposIdentificacion);
             setConteoEvoluciones(mapaEvoluciones);
 
         } catch (err) {
@@ -102,6 +110,7 @@ export default function usePacientes() {
         return agruparPacientes({
             citas,
             profesionalesAsignados,
+            tiposIdentificacion,
             conteoEvoluciones,
             miNombre,
             profesionUsuario,
@@ -110,6 +119,7 @@ export default function usePacientes() {
     }, [
         citas,
         profesionalesAsignados,
+        tiposIdentificacion,
         conteoEvoluciones,
         miNombre,
         profesionUsuario,

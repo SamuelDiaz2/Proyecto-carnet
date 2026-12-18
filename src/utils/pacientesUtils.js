@@ -3,6 +3,7 @@ import { coincideProfesionCita } from './filterServices.js';
 export const agruparPacientes = ({
     citas,
     profesionalesAsignados,
+    tiposIdentificacion = {},
     conteoEvoluciones,
     miNombre,
     profesionUsuario,
@@ -40,6 +41,10 @@ export const agruparPacientes = ({
             grupos[key] = {
                 id: key,
                 nombre: cita.nombre_paciente || 'Paciente sin nombre',
+                tipo_identificacion:
+                    tiposIdentificacion[documento] ||
+                    cita.tipo_identificacion ||
+                    '',
                 identificacion: cita.identificacion || 'Sin documento',
                 telefono: cita.telefono_contacto || '',
                 municipio: cita.municipio_ciudad || '',

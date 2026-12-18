@@ -1,73 +1,65 @@
+import UseAnimations from 'react-useanimations';
+import phone from 'react-useanimations/lib/phone';
+import mapPin from 'react-useanimations/lib/mapPin';
+import PacientesAcordeon from './PacientesAcordeon';
+
 export default function PacienteCard({
     paciente,
-    onClick
+    onClick,
+    esAdmin = false,
+    onVerHistorial,
+    onDescargarConsentimiento,
+    cargandoHistorial = false,
+    descargandoConsentimiento = false,
 }) {
     return (
-        <div
-            className="paciente-card-item"
-            onClick={onClick}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onClick();
+        <div className="paciente-card-item">
+            <PacientesAcordeon
+                title={paciente.nombre}
+                subtitle={
+                    paciente.tipo_identificacion
+                        ? `${paciente.tipo_identificacion} ${paciente.identificacion}`
+                        : `No. ${paciente.identificacion}`
                 }
-            }}
-        >
-            <div className="paciente-card-header">
+                esAdmin={esAdmin}
+                onVerHistorial={onVerHistorial}
+                onDescargarConsentimiento={onDescargarConsentimiento}
+                cargandoHistorial={cargandoHistorial}
+                descargandoConsentimiento={descargandoConsentimiento}
+            >
+                <div className="paciente-meta-list">
+                    <p className="paciente-meta-item">
+                        <UseAnimations animation={phone} size={22} />
+                        <span>{paciente.telefono || 'Sin teléfono'}</span>
+                    </p>
 
-                <div className="paciente-avatar-initial">
-                    {paciente.nombre?.charAt(0).toUpperCase() || '?'}
-                </div>
-
-                <div className="paciente-info-summary">
-                    <h3>{paciente.nombre}</h3>
-
-                    <p className="paciente-doc-text">
-                        Doc: {paciente.identificacion}
+                    <p className="paciente-meta-item">
+                        <UseAnimations animation={mapPin} size={22} />
+                        <span>
+                            {paciente.municipio || 'Sin municipio'}
+                            {paciente.barrio ? ` - ${paciente.barrio}` : ''}
+                        </span>
                     </p>
                 </div>
 
-            </div>
-
-            {paciente.telefono && (
-                <p className="paciente-meta-item">
-                    📞 <span>{paciente.telefono}</span>
-                </p>
-            )}
-
-            {paciente.municipio && (
-                <p className="paciente-meta-item">
-                    📍
-                    <span>
-                        {paciente.municipio}
-                        {paciente.barrio ? ` - ${paciente.barrio}` : ''}
+                <div className="paciente-stats-row">
+                    <span className="stat-badge stat-pending">
+                        ⏳ {paciente.citasPendientes.length} restantes
                     </span>
-                </p>
-            )}
 
-            <div className="paciente-stats-row">
+                    <span className="stat-badge stat-completed">
+                        ✓ {paciente.sesionesRealizadas} atendidas
+                    </span>
+                </div>
 
-                <span className="stat-badge stat-pending">
-                    ⏳ {paciente.citasPendientes.length} restantes
-                </span>
-
-                <span className="stat-badge stat-completed">
-                    ✓ {paciente.sesionesRealizadas} atendidas
-                </span>
-
-            </div>
-
-            <button
-                className="btn-ver-historial"
-                onClick={(e) => {
-                    e.stopPropagation();
-                    onClick();
-                }}
-            >
-                Ver historial
-            </button>
+                <button
+                    type="button"
+                    className="btn-ver-historial"
+                    onClick={onClick}
+                >
+                    Ver citas y detalles
+                </button>
+            </PacientesAcordeon>
         </div>
     );
 }
