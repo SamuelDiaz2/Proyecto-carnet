@@ -175,8 +175,20 @@ function FormularioEvolucion({ citaId, pacienteId, profesion, onCerrar, onGuarda
         );
     };
 
+    const obtenerSeccionesEvaluacion = (clave) => {
+        if (datosEvaluacion.servicio?.[clave]) {
+            return datosEvaluacion.servicio[clave];
+        }
+
+        if (clave.includes("fisioterapia")) {
+            return datosEvaluacion.servicio?.terapia_fisica || [];
+        }
+
+        return datosEvaluacion.servicio?.fonoaudiologia || [];
+    };
+
     const seccionesActuales = esEvaluacionInicial
-        ? (datosEvaluacion.servicio?.[claveProfesion] || datosEvaluacion.servicio?.fonoaudiologia || [])
+        ? obtenerSeccionesEvaluacion(claveProfesion)
         : obtenerSeccionesEvolucion(claveProfesion);
 
     return (
