@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabaseClient';
 export const obtenerEvoluciones = async () => {
     const { data, error } = await supabase
         .from('evoluciones_atencion')
-        .select('paciente_id')
+        .select('paciente_id, tipo_registro, datos_formulario, created_at')
         .neq('tipo_registro', 'consentimiento_informado');
 
     if (error) throw error;

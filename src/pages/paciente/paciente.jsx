@@ -284,6 +284,15 @@ function Pacientes() {
                 citaId: cita ? cita.id : null,
                 pacienteId: registro.id,
                 servicio: cita ? cita.servicio : profesionUsuario,
+                datosPaciente: {
+                    nombre: registro.nombre_completo || paciente.nombre || "",
+                    tipoIdentificacion:
+                        registro.tipo_identificacion ||
+                        paciente.tipo_identificacion ||
+                        "",
+                    numeroIdentificacion:
+                        registro.numero_identificacion || documentoBuscado,
+                },
             };
 
             // Verificar si el paciente ya tiene un consentimiento informado autorizado
@@ -621,6 +630,7 @@ function Pacientes() {
                         citaId={citaAtendiendo.citaId}
                         pacienteId={citaAtendiendo.pacienteId}
                         profesion={citaAtendiendo.servicio}
+                        datosPaciente={citaAtendiendo.datosPaciente}
                         onCerrar={() => setCitaAtendiendo(null)}
                         onGuardadoExitoso={() => {
                             setCitaAtendiendo(null);

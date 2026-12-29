@@ -398,6 +398,16 @@
     color: #15803d;
 }
 
+.stat-suggested {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.stat-remaining {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
 .btn-ver-historial {
     width: 100%;
     padding: 10px;

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { doc, getDoc } from 'firebase/firestore';
+import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { db } from '../../lib/firebaseConfig.js';
 import { supabase } from '../../lib/supabaseClient.js';
 import './consentimiento.css';
@@ -221,6 +221,31 @@ const ConsentimientoInformadoModal = ({ paciente, onClose, onAutorizado, onRecha
 
             if (sbError) throw sbError;
 
+            if (!firmaTerapeutaGuardada && firmaTerapeutaManual) {
+                if (!profesionalCedula) {
+                    alert(
+                        'El consentimiento se guardó, pero no se pudo asociar la firma del terapeuta con su perfil porque falta su cédula.'
+                    );
+                } else {
+                    try {
+                        await updateDoc(
+                            doc(db, 'autorizados', profesionalCedula),
+                            { firmaURL: firmaTerapeutaManual }
+                        );
+                        setFirmaTerapeutaGuardada(firmaTerapeutaManual);
+                        localStorage.setItem('usuarioFirma', firmaTerapeutaManual);
+                    } catch (firebaseError) {
+                        console.error(
+                            'El consentimiento se guardó, pero no se pudo guardar la firma del terapeuta en Firebase:',
+                            firebaseError
+                        );
+                        alert(
+                            'El consentimiento se guardó, pero la firma del terapeuta no pudo guardarse en Firebase. Revisa las reglas de Firestore.'
+                        );
+                    }
+                }
+            }
+
             if (decision === 'autorizo') {
                 onAutorizado?.(data);
             } else {
@@ -240,7 +265,7 @@ const ConsentimientoInformadoModal = ({ paciente, onClose, onAutorizado, onRecha
                     <div>
                         <span className="consent-step-badge">Paso obligatorio previo</span>
                         <h2>Consentimiento Informado</h2>
-                        <p>Terapia Física • Rehabilitar-C</p>
+                        <p>Terapias • Rehabilitar-C</p>
                     </div>
                     <button type="button" className="consent-close-btn" onClick={onClose}>
                         ✕
@@ -339,13 +364,20 @@ const ConsentimientoInformadoModal = ({ paciente, onClose, onAutorizado, onRecha
                                 <strong>Modalidades cinéticas:</strong> Estiramientos,
                                 fortalecimiento, movilidad articular, movilizaciones,
                                 propiocepción, equilibrio, reeducación de la marcha, reeducación
-                                muscular y sensitiva (riesgos/efectos secundarios: fatiga muscular,
-                                dolor pos terapia y caídas).
+                                muscular y sensitiva
+                                <br></br>
+                                <i>
+                                    <u>(riesgos/efectos secundarios: fatiga muscular,
+                                        dolor pos terapia y caídas).</u>
+                                </i>
                             </li>
                             <li>
                                 <strong>Modalidades terapéuticas:</strong> Electroterapia,
-                                ultrasonido, masaje, crioterapia y termoterapia (riesgos/efectos
-                                secundarios: quemaduras, hematomas, eritemas y alergias).
+                                ultrasonido, masaje, crioterapia y termoterapia <br></br>
+                                <i>
+                                    <u>(riesgos/efectos
+                                        secundarios: quemaduras, hematomas, eritemas y alergias)</u>
+                                </i>
                             </li>
                             <li>
                                 <strong>Beneficios:</strong> Acelera el metabolismo, promueve

@@ -50,6 +50,16 @@ export default function PacienteCard({
                     <span className="stat-badge stat-completed">
                         ✓ {paciente.sesionesRealizadas} atendidas
                     </span>
+                    {paciente.sesionesSugeridas !== null && paciente.sesionesSugeridas !== undefined && (
+                        <span className="stat-badge stat-suggested">
+                            {paciente.sesionesSugeridas} sugeridas
+                        </span>
+                    )}
+                    {paciente.sesionesRestantes !== null && paciente.sesionesRestantes !== undefined && (
+                        <span className="stat-badge stat-remaining">
+                            {paciente.sesionesRestantes} restantes
+                        </span>
+                    )}
                 </div>
 
                 {onAbrirEvaluacion && (
@@ -69,8 +79,8 @@ export default function PacienteCard({
                                             onAbrirEvaluacion(paciente)
                                         }
                                         className={`btn-atencion ${estadoEvaluacionPaciente
-                                                ? "btn-atencion-disabled"
-                                                : "btn-evaluar"
+                                            ? "btn-atencion-disabled"
+                                            : "btn-evaluar"
                                             }`}
                                         aria-label="Registrar evaluación"
                                     >
@@ -91,8 +101,8 @@ export default function PacienteCard({
                                             onAbrirEvaluacion(paciente)
                                         }
                                         className={`btn-atencion ${!estadoEvaluacionPaciente
-                                                ? "btn-atencion-disabled"
-                                                : "btn-evolucionar"
+                                            ? "btn-atencion-disabled"
+                                            : "btn-evolucionar"
                                             }`}
                                         aria-label="Registrar evolución"
                                     >

@@ -13,7 +13,7 @@ export const obtenerPacientes = async () => {
 export const obtenerPacientePorIdentificacion = async (identificacion) => {
     const { data, error } = await supabase
         .from('pacientes')
-        .select('id, profesional, servicio_principal')
+        .select('id, nombre_completo, tipo_identificacion, numero_identificacion, profesional, servicio_principal')
         .eq('numero_identificacion', String(identificacion || '').trim())
         .limit(1);
 

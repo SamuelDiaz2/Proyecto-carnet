@@ -5,6 +5,7 @@ export const agruparPacientes = ({
     profesionalesAsignados,
     tiposIdentificacion = {},
     conteoEvoluciones,
+    sesionesSugeridasPorPaciente = {},
     miNombre,
     profesionUsuario,
     esAdmin
@@ -63,6 +64,7 @@ export const agruparPacientes = ({
     });
 
     return Object.values(grupos).map((paciente) => {
+        const documento = String(paciente.identificacion || '').trim();
         const citasPendientes = paciente.citas.filter(
             (cita) =>
                 cita.estado === 'pendiente' ||
@@ -83,24 +85,24 @@ export const agruparPacientes = ({
                     nombreNormalizado
             );
 
-        const sesionesTotales = 10;
-
         const sesionesRealizadas =
-            conteoEvoluciones[paciente.identificacion] !== undefined
-                ? conteoEvoluciones[paciente.identificacion]
+            conteoEvoluciones[documento] !== undefined
+                ? conteoEvoluciones[documento]
                 : citasAtendidas.length;
 
-        const sesionesRestantes = Math.max(
-            0,
-            sesionesTotales - sesionesRealizadas
-        );
+        const sesionesSugeridas =
+            sesionesSugeridasPorPaciente[documento] ?? null;
+        const sesionesRestantes = sesionesSugeridas === null
+            ? null
+            : Math.max(0, sesionesSugeridas - sesionesRealizadas);
 
         return {
             ...paciente,
             citasPendientes,
             citasAtendidas,
             asignadoAMi,
-            sesionesTotales,
+            sesionesTotales: sesionesSugeridas,
+            sesionesSugeridas,
             sesionesRealizadas,
             sesionesRestantes
         };
