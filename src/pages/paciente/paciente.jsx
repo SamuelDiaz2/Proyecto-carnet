@@ -6,11 +6,13 @@ import usePacientes from "../../hooks/usePacientes";
 import { cancelarCita, actualizarCitasPendientes } from "../../services/citasService";
 import { obtenerPacientePorIdentificacion, actualizarProfesionalPaciente } from "../../services/pacientesService";
 import { obtenerProfesionales } from "../../services/profesionalesService";
-import { contarEvolucionesPaciente } from "../../services/evolucionesService";
+import obtenerConsentimientoPaciente from "../../services/evolucionesService";
 import { coincideProfesionCita } from "../../utils/filterServices.js";
 import { supabase } from "../../lib/supabaseClient.js";
 import ConsentimientoInformadoModal from "../../components/consentimiento/consentimientoinformadomodal.jsx";
 
+import HistorialRegistros from "../../components/pacientes/HistorialRegistros.jsx";
+import descargarConsentimientoPDF from "../../utils/generarConsentimientoPDF.js";
 import "./paciente.css";
 import BottomNav from "../../components/side-menu/BottomNav.jsx";
 
@@ -31,6 +33,7 @@ function Pacientes() {
         miNombre,
         profesionUsuario,
         esAdmin,
+        conteoEvoluciones,
         pacientesAgrupados,
         pacientesFiltrados,
         cargarCitas,
@@ -39,9 +42,6 @@ function Pacientes() {
 
 
     const [citaAtendiendo, setCitaAtendiendo] = useState(null);
-
-    const [estadoEvaluacionPaciente, setEstadoEvaluacionPaciente] =
-        useState(null);
 
     const [registroPaciente, setRegistroPaciente] = useState({
         pacienteId: null,
@@ -72,6 +72,11 @@ function Pacientes() {
         useState(0);
 
     const [reintentarRegistro, setReintentarRegistro] = useState(0);
+
+    const [historialDirecto, setHistorialDirecto] = useState(null);
+    const [cargandoHistorialId, setCargandoHistorialId] = useState(null);
+    const [descargandoConsentimientoId, setDescargandoConsentimientoId] =
+        useState(null);
 
 
     // Reinicia el modal de reasignación cuando se cambia de paciente.
@@ -112,7 +117,6 @@ function Pacientes() {
         };
 
         cargar();
-
         return () => {
             activo = false;
         };
@@ -124,8 +128,6 @@ function Pacientes() {
 
         const verificarRegistro = async () => {
             if (!pacienteSeleccionado) {
-                setEstadoEvaluacionPaciente(null);
-
                 setRegistroPaciente({
                     pacienteId: null,
                     profesional: "",
@@ -136,8 +138,6 @@ function Pacientes() {
 
                 return;
             }
-
-            setEstadoEvaluacionPaciente(null);
 
             setRegistroPaciente({
                 pacienteId: null,
@@ -166,17 +166,10 @@ function Pacientes() {
                     error: null,
                 });
 
-                const cantidad = await contarEvolucionesPaciente(registro.id);
-
-                if (activo) {
-                    setEstadoEvaluacionPaciente(cantidad > 0);
-                }
             } catch (err) {
                 console.error("Error verificando el registro clínico:", err);
 
                 if (activo) {
-                    setEstadoEvaluacionPaciente("error");
-
                     setRegistroPaciente((prev) => ({
                         ...prev,
                         cargando: false,
@@ -291,6 +284,15 @@ function Pacientes() {
                 citaId: cita ? cita.id : null,
                 pacienteId: registro.id,
                 servicio: cita ? cita.servicio : profesionUsuario,
+                datosPaciente: {
+                    nombre: registro.nombre_completo || paciente.nombre || "",
+                    tipoIdentificacion:
+                        registro.tipo_identificacion ||
+                        paciente.tipo_identificacion ||
+                        "",
+                    numeroIdentificacion:
+                        registro.numero_identificacion || documentoBuscado,
+                },
             };
 
             // Verificar si el paciente ya tiene un consentimiento informado autorizado
@@ -314,7 +316,10 @@ function Pacientes() {
                 setConsentimientoPendiente({
                     paciente: {
                         ...registro,
-                        nombre: pacienteSeleccionado?.nombre || "",
+                        nombre:
+                            paciente.nombre ||
+                            pacienteSeleccionado?.nombre ||
+                            "",
                         cedula: registro.identificacion || documentoBuscado,
                     },
                     payloadCita,
@@ -433,6 +438,58 @@ function Pacientes() {
         }
     };
 
+    // Abrir historial clínico desde el menú de la tarjeta (solo admin).
+    const handleVerHistorialTarjeta = async (paciente) => {
+        if (!esAdmin || cargandoHistorialId) return;
+
+        try {
+            setCargandoHistorialId(paciente.id);
+            const registro = await obtenerPacientePorIdentificacion(
+                paciente.identificacion
+            );
+            setHistorialDirecto({
+                pacienteId: registro.id,
+                paciente,
+            });
+        } catch (err) {
+            console.error("Error al abrir historial clínico:", err);
+            alert(
+                `No se pudo cargar el historial clínico: ${err.message || "Error de conexión"}`
+            );
+        } finally {
+            setCargandoHistorialId(null);
+        }
+    };
+
+    // Descargar consentimiento informado desde el menú de la tarjeta (solo admin).
+    const handleDescargarConsentimientoTarjeta = async (paciente) => {
+        if (!esAdmin || descargandoConsentimientoId) return;
+
+        try {
+            setDescargandoConsentimientoId(paciente.id);
+            const registro = await obtenerPacientePorIdentificacion(
+                paciente.identificacion
+            );
+            const consentimiento = await obtenerConsentimientoPaciente(
+                registro.id
+            );
+
+            if (!consentimiento) {
+                alert(
+                    "Este paciente aún no tiene un consentimiento informado firmado."
+                );
+                return;
+            }
+
+            await descargarConsentimientoPDF(consentimiento);
+        } catch (err) {
+            console.error("Error descargando consentimiento:", err);
+            alert("No se pudo generar el PDF del consentimiento informado.");
+        } finally {
+            setDescargandoConsentimientoId(null);
+        }
+    };
+
     return (
         <div className="pacientes-page-container">
             <BottomNav />
@@ -521,7 +578,28 @@ function Pacientes() {
                             <PacienteCard
                                 key={paciente.id}
                                 paciente={paciente}
+                                esAdmin={esAdmin}
                                 onClick={() => setPacienteSeleccionado(paciente)}
+                                onVerHistorial={() =>
+                                    handleVerHistorialTarjeta(paciente)
+                                }
+                                onDescargarConsentimiento={() =>
+                                    handleDescargarConsentimientoTarjeta(
+                                        paciente
+                                    )
+                                }
+                                cargandoHistorial={
+                                    cargandoHistorialId === paciente.id
+                                }
+                                descargandoConsentimiento={
+                                    descargandoConsentimientoId === paciente.id
+                                }
+                                estadoEvaluacionPaciente={
+                                    (conteoEvoluciones[
+                                        paciente.identificacion
+                                    ] || 0) > 0
+                                }
+                                onAbrirEvaluacion={handleAbrirEvaluacion}
                             />
                         ))}
                     </div>
@@ -535,8 +613,6 @@ function Pacientes() {
                     setReintentarRegistro={setReintentarRegistro}
                     setMostrarReasignacion={setMostrarReasignacion}
                     setProfesionalDestino={setProfesionalDestino}
-                    estadoEvaluacionPaciente={estadoEvaluacionPaciente}
-                    handleAbrirEvaluacion={handleAbrirEvaluacion}
                     handleCancelarCita={handleCancelarCita}
                     actualizandoCitaId={actualizandoCitaId}
                     mostrarReasignacion={mostrarReasignacion}
@@ -554,6 +630,7 @@ function Pacientes() {
                         citaId={citaAtendiendo.citaId}
                         pacienteId={citaAtendiendo.pacienteId}
                         profesion={citaAtendiendo.servicio}
+                        datosPaciente={citaAtendiendo.datosPaciente}
                         onCerrar={() => setCitaAtendiendo(null)}
                         onGuardadoExitoso={() => {
                             setCitaAtendiendo(null);
@@ -576,6 +653,13 @@ function Pacientes() {
                             setConsentimientoPendiente(null);
                             alert("Se registró la no autorización del paciente en el historial clínico.");
                         }}
+                    />
+                )}
+                {esAdmin && historialDirecto && (
+                    <HistorialRegistros
+                        pacienteId={historialDirecto.pacienteId}
+                        paciente={historialDirecto.paciente}
+                        onCerrar={() => setHistorialDirecto(null)}
                     />
                 )}
             </div>

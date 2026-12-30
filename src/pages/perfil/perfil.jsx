@@ -4,12 +4,14 @@ import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { db } from '../../lib/firebaseConfig.js';
 import { supabase } from '../../lib/supabaseClient.js';
 import BottomNav from '../../components/side-menu/BottomNav.jsx';
+import GuiaRapidaModal from '../../components/guia/GuiaRapidaModal.jsx';
 import './perfil.css';
 
 function Perfil() {
     const navigate = useNavigate();
 
     const cedulaUsuario = localStorage.getItem('usuarioCedula') || '';
+    const [mostrarGuia, setMostrarGuia] = useState(false);
     const esAdmin = useMemo(
         () => cedulaUsuario === '1028862517' || cedulaUsuario === '1073519428',
         [cedulaUsuario]
@@ -239,6 +241,17 @@ function Perfil() {
                             <span className="perfil-chevron">›</span>
                         </button>
                     )}
+
+                    <button
+                        type="button"
+                        className="perfil-action-row"
+                        onClick={() => setMostrarGuia(true)}
+                    >
+                        <span>Guía rápida de uso</span>
+                        <span>›</span>
+                    </button>
+
+                    {mostrarGuia && <GuiaRapidaModal onClose={() => setMostrarGuia(false)} />}
                 </div>
 
                 {/* Seguridad: Cambiar PIN */}

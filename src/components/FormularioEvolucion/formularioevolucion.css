@@ -86,6 +86,23 @@
     max-height: calc(90vh - 140px);
 }
 
+.datos-paciente-existentes {
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    color: #334155;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+}
+
+.datos-paciente-existentes h4 {
+    margin: 0 0 0.5rem;
+}
+
+.datos-paciente-existentes p {
+    margin: 0.25rem 0;
+}
+
 /* Bloques de secciones clínicas */
 .seccion-bloque {
     margin-bottom: 2rem;

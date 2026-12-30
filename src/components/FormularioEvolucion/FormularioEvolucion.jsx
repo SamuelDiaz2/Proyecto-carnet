@@ -7,8 +7,38 @@ import datosEvaluacion from './evaluacion.json';
 import datosEvolucion from './evolucion.json';
 import './formularioEvolucion.css';
 
-function FormularioEvolucion({ citaId, pacienteId, profesion, onCerrar, onGuardadoExitoso }) {
+function obtenerHoraActual() {
+    return new Date().toTimeString().slice(0, 5);
+}
+
+function obtenerDatoPaciente(campo, datosPaciente) {
+    if (campo.id === 'nombre_paciente' || campo.id.endsWith('_nombre_paciente')) {
+        return datosPaciente.nombre;
+    }
+
+    if (campo.id === 'tipo_identificacion' || campo.id.endsWith('_tipo_identificacion')) {
+        return datosPaciente.tipoIdentificacion;
+    }
+
+    if (campo.id === 'numero_identificacion' || campo.id.endsWith('_numero_identificacion')) {
+        return datosPaciente.numeroIdentificacion;
+    }
+
+    return null;
+}
+
+function esHoraFinal(campo) {
+    return campo.id === 'hora_final' || campo.id.endsWith('_hora_final');
+}
+
+function tieneDatoPaciente(campo, datosPaciente) {
+    const dato = obtenerDatoPaciente(campo, datosPaciente);
+    return dato !== null && dato !== undefined && dato !== '';
+}
+
+function FormularioEvolucion({ citaId, pacienteId, profesion, datosPaciente = {}, onCerrar, onGuardadoExitoso }) {
     const [formData, setFormData] = useState({});
+    const [horaInicial] = useState(obtenerHoraActual);
     const [cargando, setCargando] = useState(false);
     const [verificando, setVerificando] = useState(true);
     const [esEvaluacionInicial, setEsEvaluacionInicial] = useState(true);
@@ -29,7 +59,8 @@ function FormularioEvolucion({ citaId, pacienteId, profesion, onCerrar, onGuarda
                 const { count, error } = await supabase
                     .from('evoluciones_atencion')
                     .select('*', { count: 'exact', head: true })
-                    .eq('paciente_id', pacienteId);
+                    .eq('paciente_id', pacienteId)
+                    .neq('tipo_registro', 'consentimiento_informado');
 
                 if (error) throw error;
 
@@ -85,6 +116,26 @@ function FormularioEvolucion({ citaId, pacienteId, profesion, onCerrar, onGuarda
 
         try {
             setCargando(true);
+            const datosFormulario = { ...formData };
+
+            seccionesActuales.forEach((seccion) => {
+                seccion.campos.forEach((campo) => {
+                    const datoPaciente = obtenerDatoPaciente(campo, datosPaciente);
+
+                    if (datoPaciente !== null && datoPaciente !== undefined && datoPaciente !== '') {
+                        datosFormulario[campo.id] = datoPaciente;
+                    }
+
+                    if (campo.id === 'hora_inicial' || campo.id.endsWith('_hora_inicial')) {
+                        datosFormulario[campo.id] = formData[campo.id] || horaInicial;
+                    }
+
+                    if (esHoraFinal(campo)) {
+                        datosFormulario[campo.id] = obtenerHoraActual();
+                    }
+                });
+            });
+
             const cedulaProfesional = localStorage.getItem("usuarioCedula") || "";
 
             if (!cedulaProfesional) {
@@ -116,7 +167,7 @@ function FormularioEvolucion({ citaId, pacienteId, profesion, onCerrar, onGuarda
                         profesional_nombre: nombreProfesional,
                         profesion_especialidad: profesion,
                         tipo_registro: esEvaluacionInicial ? 'evaluacion_inicial' : 'evolucion_seguimiento',
-                        datos_formulario: formData
+                        datos_formulario: datosFormulario
                     }
                 ]);
 
@@ -174,8 +225,28 @@ function FormularioEvolucion({ citaId, pacienteId, profesion, onCerrar, onGuarda
         );
     };
 
+    const obtenerSeccionesEvaluacion = (clave) => {
+        if (datosEvaluacion.servicio?.[clave]) {
+            return datosEvaluacion.servicio[clave];
+        }
+
+        if (clave.includes("respiratoria")) {
+            return datosEvaluacion.servicio?.terapia_respiratoria || [];
+        }
+
+        if (clave.includes("fisioterapia")) {
+            return datosEvaluacion.servicio?.terapia_fisica || [];
+        }
+
+        if (clave.includes("ocupacional")) {
+            return datosEvaluacion.servicio?.terapia_fisica || [];
+        }
+
+        return datosEvaluacion.servicio?.fonoaudiologia || [];
+    };
+
     const seccionesActuales = esEvaluacionInicial
-        ? (datosEvaluacion.servicio?.[claveProfesion] || datosEvaluacion.servicio?.fonoaudiologia || [])
+        ? obtenerSeccionesEvaluacion(claveProfesion)
         : obtenerSeccionesEvolucion(claveProfesion);
 
     return (
@@ -196,27 +267,51 @@ function FormularioEvolucion({ citaId, pacienteId, profesion, onCerrar, onGuarda
                 ) : (
                     <form onSubmit={guardarAtencion} className="evolucion-form">
                         <div className="contenedor-scroll-secciones">
+                            {(datosPaciente.nombre ||
+                                datosPaciente.tipoIdentificacion ||
+                                datosPaciente.numeroIdentificacion) && (
+                                    <div className="datos-paciente-existentes">
+                                        <h4>Datos del paciente</h4>
+                                        {datosPaciente.nombre && <p><strong>Nombre:</strong> {datosPaciente.nombre}</p>}
+                                        {(datosPaciente.tipoIdentificacion || datosPaciente.numeroIdentificacion) && (
+                                            <p>
+                                                <strong>Identificación:</strong>{' '}
+                                                {[datosPaciente.tipoIdentificacion, datosPaciente.numeroIdentificacion]
+                                                    .filter(Boolean)
+                                                    .join(' ')}
+                                            </p>
+                                        )}
+                                    </div>
+                                )}
                             {seccionesActuales.map((seccion, index) => (
                                 <div key={index} className="seccion-bloque">
                                     <h4 className="titulo-seccion-json">{seccion.titulo}</h4>
                                     <div className="campos-grid">
-                                        {seccion.campos.map((campo) => (
-                                            <div key={campo.id} className="form-group">
-                                                <label>{campo.label}</label>
-                                                {campo.tipo === 'select' ? (
-                                                    <select onChange={(e) => manejarCambio(campo.id, e.target.value)} defaultValue="">
-                                                        <option value="" disabled>Seleccione...</option>
-                                                        {campo.opciones.map((op, i) => (
-                                                            <option key={i} value={op}>{op}</option>
-                                                        ))}
-                                                    </select>
-                                                ) : campo.tipo === 'textarea' ? (
-                                                    <textarea placeholder="Escribe aquí..." onChange={(e) => manejarCambio(campo.id, e.target.value)} />
-                                                ) : (
-                                                    <input type={campo.tipo} onChange={(e) => manejarCambio(campo.id, e.target.value)} />
-                                                )}
-                                            </div>
-                                        ))}
+                                        {seccion.campos.map((campo) => {
+                                            if (esHoraFinal(campo) || tieneDatoPaciente(campo, datosPaciente)) {
+                                                return null;
+                                            }
+
+                                            return (
+                                                <div key={campo.id} className="form-group">
+                                                    <label>{campo.label}</label>
+                                                    {campo.id === 'hora_inicial' || campo.id.endsWith('_hora_inicial') ? (
+                                                        <input type="time" value={formData[campo.id] || horaInicial} readOnly />
+                                                    ) : campo.tipo === 'select' ? (
+                                                        <select onChange={(e) => manejarCambio(campo.id, e.target.value)} defaultValue="">
+                                                            <option value="" disabled>Seleccione...</option>
+                                                            {campo.opciones.map((op, i) => (
+                                                                <option key={i} value={op}>{op}</option>
+                                                            ))}
+                                                        </select>
+                                                    ) : campo.tipo === 'textarea' ? (
+                                                        <textarea placeholder="Escribe aquí..." onChange={(e) => manejarCambio(campo.id, e.target.value)} />
+                                                    ) : (
+                                                        <input type={campo.tipo} onChange={(e) => manejarCambio(campo.id, e.target.value)} />
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
                                     </div>
                                 </div>
                             ))}

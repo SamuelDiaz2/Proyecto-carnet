@@ -157,8 +157,8 @@ export default async function descargarConsentimientoPDF(registroConsentimiento)
     y += lineasP4.length * 4.5 + 6;
 
     // 5. Casillas Autorizo / No autorizo
-    const esAutorizo = datos.decision === "autorizo";
-    const esNoAutorizo = datos.decision === "no_autorizo";
+    const esAutorizo = datos.decision === "Autorizo";
+    const esNoAutorizo = datos.decision === "No autorizo";
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10.5);

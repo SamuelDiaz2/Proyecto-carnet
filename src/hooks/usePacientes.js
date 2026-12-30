@@ -13,7 +13,9 @@ import {
 export default function usePacientes() {
     const [citas, setCitas] = useState([]);
     const [profesionalesAsignados, setProfesionalesAsignados] = useState({});
+    const [tiposIdentificacion, setTiposIdentificacion] = useState({});
     const [conteoEvoluciones, setConteoEvoluciones] = useState({});
+    const [sesionesSugeridasPorPaciente, setSesionesSugeridasPorPaciente] = useState({});
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -51,6 +53,7 @@ export default function usePacientes() {
 
             // Contar evoluciones por paciente
             const conteoPorPaciente = {};
+            const sesionesSugeridasPorPacienteId = {};
 
             evolucionesData.forEach((evolucion) => {
                 const pacienteId = evolucion.paciente_id;
@@ -59,11 +62,52 @@ export default function usePacientes() {
 
                 conteoPorPaciente[pacienteId] =
                     (conteoPorPaciente[pacienteId] || 0) + 1;
+
+                const datosFormulario = evolucion.datos_formulario || {};
+                const idCampoSesiones = Object.keys(datosFormulario).find(
+                    (id) =>
+                        id === 'numero_sesiones_requeridas' ||
+                        id.endsWith('_numero_sesiones_requeridas') ||
+                        id === 'num_sesiones' ||
+                        id.endsWith('_num_sesiones')
+                );
+                const valorSesiones = idCampoSesiones
+                    ? datosFormulario[idCampoSesiones]
+                    : null;
+
+                if (valorSesiones === null || valorSesiones === undefined || valorSesiones === '') {
+                    return;
+                }
+
+                const totalSugerido = Number(valorSesiones);
+
+                if (!Number.isFinite(totalSugerido) || totalSugerido < 0) {
+                    return;
+                }
+
+                const fechaRegistro = Date.parse(evolucion.created_at || '') || 0;
+                const registroActual = sesionesSugeridasPorPacienteId[pacienteId];
+                const esEvaluacionInicial = evolucion.tipo_registro === 'evaluacion_inicial';
+
+                if (
+                    !registroActual ||
+                    (esEvaluacionInicial && !registroActual.esEvaluacionInicial) ||
+                    (esEvaluacionInicial === registroActual.esEvaluacionInicial &&
+                        fechaRegistro >= registroActual.fechaRegistro)
+                ) {
+                    sesionesSugeridasPorPacienteId[pacienteId] = {
+                        total: totalSugerido,
+                        fechaRegistro,
+                        esEvaluacionInicial
+                    };
+                }
             });
 
-            // Relacionar pacientes con sus profesionales y evoluciones
+            // Relacionar pacientes con sus profesionales, tipo de documento y evoluciones
             const mapaProfesionales = {};
+            const mapaTiposIdentificacion = {};
             const mapaEvoluciones = {};
+            const mapaSesionesSugeridas = {};
 
             pacientesData.forEach((paciente) => {
                 const documento = String(
@@ -75,13 +119,25 @@ export default function usePacientes() {
                 mapaProfesionales[documento] =
                     paciente.profesional || '';
 
+                if (paciente.tipo_identificacion) {
+                    mapaTiposIdentificacion[documento] =
+                        paciente.tipo_identificacion;
+                }
+
                 mapaEvoluciones[documento] =
                     conteoPorPaciente[paciente.id] || 0;
+
+                const sesionesSugeridas = sesionesSugeridasPorPacienteId[paciente.id];
+                if (sesionesSugeridas) {
+                    mapaSesionesSugeridas[documento] = sesionesSugeridas.total;
+                }
             });
 
             setCitas(citasData);
             setProfesionalesAsignados(mapaProfesionales);
+            setTiposIdentificacion(mapaTiposIdentificacion);
             setConteoEvoluciones(mapaEvoluciones);
+            setSesionesSugeridasPorPaciente(mapaSesionesSugeridas);
 
         } catch (err) {
             console.error('Error al cargar pacientes:', err);
@@ -102,7 +158,9 @@ export default function usePacientes() {
         return agruparPacientes({
             citas,
             profesionalesAsignados,
+            tiposIdentificacion,
             conteoEvoluciones,
+            sesionesSugeridasPorPaciente,
             miNombre,
             profesionUsuario,
             esAdmin
@@ -110,7 +168,9 @@ export default function usePacientes() {
     }, [
         citas,
         profesionalesAsignados,
+        tiposIdentificacion,
         conteoEvoluciones,
+        sesionesSugeridasPorPaciente,
         miNombre,
         profesionUsuario,
         esAdmin

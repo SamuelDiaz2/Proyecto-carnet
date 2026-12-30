@@ -48,50 +48,50 @@
                 ]
             },
             {
-                "titulo": "Antecedentes",
+                "titulo": "antecedentesecedentes",
                 "campos": [
                     {
-                        "id": "ant_personales",
+                        "id": "antecedentes_personales",
                         "label": "Personales",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "ant_farmacologicos",
+                        "id": "antecedentes_farmacologicos",
                         "label": "Farmacológicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "ant_quirurgicos",
+                        "id": "antecedentes_quirurgicos",
                         "label": "Quirúrgicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "ant_hospitalizacion",
+                        "id": "antecedentes_hospitalizacion",
                         "label": "Hospitalización",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "ant_alergicos",
+                        "id": "antecedentes_alergicos",
                         "label": "Alérgicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "ant_tabaco",
+                        "id": "antecedentes_tabaco",
                         "label": "Consumo de tabaco/cigarrillo",
                         "tipo": "text"
                     },
                     {
-                        "id": "ant_alcohol",
+                        "id": "antecedentes_alcohol",
                         "label": "Consumo de alcohol",
                         "tipo": "text"
                     },
                     {
-                        "id": "ant_actividad_fisica",
+                        "id": "antecedentes_actividad_fisica",
                         "label": "Actividad física",
                         "tipo": "text"
                     },
                     {
-                        "id": "ant_familiares",
+                        "id": "antecedentes_familiares",
                         "label": "Familiares",
                         "tipo": "textarea"
                     }
@@ -253,7 +253,7 @@
                 "titulo": "T.A.R. (Test de Articulación por Repetición) - Fonemas Bilaterales",
                 "campos": [
                     {
-                        "id": "tar_bilateral_inicial",
+                        "id": "bilateral_inicial",
                         "label": "Posición Inicial (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -265,7 +265,7 @@
                         ]
                     },
                     {
-                        "id": "tar_bilateral_media",
+                        "id": "bilateral_media",
                         "label": "Posición Media (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -277,7 +277,7 @@
                         ]
                     },
                     {
-                        "id": "tar_bilateral_final",
+                        "id": "bilateral_final",
                         "label": "Posición Final (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -294,7 +294,7 @@
                 "titulo": "T.A.R. (Test de Articulación por Repetición) - Labiodentales",
                 "campos": [
                     {
-                        "id": "tar_labiodental_inicial",
+                        "id": "labiodental_inicial",
                         "label": "Inicial (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -306,7 +306,7 @@
                         ]
                     },
                     {
-                        "id": "tar_labiodental_media",
+                        "id": "labiodental_media",
                         "label": "Media (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -318,7 +318,7 @@
                         ]
                     },
                     {
-                        "id": "tar_labiodental_final",
+                        "id": "labiodental_final",
                         "label": "Final (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -335,7 +335,7 @@
                 "titulo": "T.A.R. (Test de Articulación por Repetición) - Dentales",
                 "campos": [
                     {
-                        "id": "tar_dental_inicial",
+                        "id": "dental_inicial",
                         "label": "Inicial (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -347,7 +347,7 @@
                         ]
                     },
                     {
-                        "id": "tar_dental_media",
+                        "id": "dental_media",
                         "label": "Media (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -359,7 +359,7 @@
                         ]
                     },
                     {
-                        "id": "tar_dental_final",
+                        "id": "dental_final",
                         "label": "Final (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -376,7 +376,7 @@
                 "titulo": "T.A.R. (Test de Articulación por Repetición) - Alveolares",
                 "campos": [
                     {
-                        "id": "tar_alveolar_inicial",
+                        "id": "alveolar_inicial",
                         "label": "Inicial (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -388,7 +388,7 @@
                         ]
                     },
                     {
-                        "id": "tar_alveolar_media",
+                        "id": "alveolar_media",
                         "label": "Media (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -400,7 +400,7 @@
                         ]
                     },
                     {
-                        "id": "tar_alveolar_final",
+                        "id": "alveolar_final",
                         "label": "Final (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -417,7 +417,7 @@
                 "titulo": "T.A.R. (Test de Articulación por Repetición) - Palatales",
                 "campos": [
                     {
-                        "id": "tar_palatal_inicial",
+                        "id": "palatal_inicial",
                         "label": "Inicial (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -429,7 +429,7 @@
                         ]
                     },
                     {
-                        "id": "tar_palatal_media",
+                        "id": "palatal_media",
                         "label": "Media (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -441,7 +441,7 @@
                         ]
                     },
                     {
-                        "id": "tar_palatal_final",
+                        "id": "palatal_final",
                         "label": "Final (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -458,7 +458,7 @@
                 "titulo": "T.A.R. (Test de Articulación por Repetición) - Velares",
                 "campos": [
                     {
-                        "id": "tar_velar_inicial",
+                        "id": "velar_inicial",
                         "label": "Inicial (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -470,7 +470,7 @@
                         ]
                     },
                     {
-                        "id": "tar_velar_media",
+                        "id": "velar_media",
                         "label": "Media (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -482,7 +482,7 @@
                         ]
                     },
                     {
-                        "id": "tar_velar_final",
+                        "id": "velar_final",
                         "label": "Final (1 a 5)",
                         "tipo": "select",
                         "opciones": [
@@ -499,22 +499,22 @@
                 "titulo": "T.A.R. (Test de Articulación por Repetición) - Fonemas y Estructuras Avanzadas",
                 "campos": [
                     {
-                        "id": "tar_difonos_vocalicos",
+                        "id": "difonos_vocalicos",
                         "label": "Dífonos vocálicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tar_difonos_consonanticos",
+                        "id": "difonos_consonantecedentesicos",
                         "label": "Dífonos consonánticos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tar_palabras_polisilabicas",
+                        "id": "palabras_polisilabicas",
                         "label": "Palabras polisilábicas",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tar_frases",
+                        "id": "frases",
                         "label": "Frases",
                         "tipo": "textarea"
                     }
@@ -600,35 +600,35 @@
                 ]
             },
             {
-                "titulo": "Antecedentes",
+                "titulo": "antecedentesecedentes",
                 "campos": [
                     {
-                        "id": "tf_ant_personales",
+                        "id": "tf_antecedentes_personales",
                         "label": "Personales",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tf_ant_farmacologicos",
+                        "id": "tf_antecedentes_farmacologicos",
                         "label": "Farmacológicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tf_ant_quirurgicos",
+                        "id": "tf_antecedentes_quirurgicos",
                         "label": "Quirúrgicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tf_ant_hospitalizacion",
+                        "id": "tf_antecedentes_hospitalizacion",
                         "label": "Hospitalización",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tf_ant_alergicos",
+                        "id": "tf_antecedentes_alergicos",
                         "label": "Alérgicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tf_ant_tabaco",
+                        "id": "tf_antecedentes_tabaco",
                         "label": "Consumo de tabaco/cigarrillo",
                         "tipo": "select",
                         "opciones": [
@@ -637,7 +637,7 @@
                         ]
                     },
                     {
-                        "id": "tf_ant_alcohol",
+                        "id": "tf_antecedentes_alcohol",
                         "label": "Consumo de alcohol",
                         "tipo": "select",
                         "opciones": [
@@ -647,7 +647,7 @@
                         ]
                     },
                     {
-                        "id": "tf_ant_actividad_fisica",
+                        "id": "tf_antecedentes_actividad_fisica",
                         "label": "Actividad física",
                         "tipo": "select",
                         "opciones": [
@@ -656,7 +656,7 @@
                         ]
                     },
                     {
-                        "id": "tf_ant_familiares",
+                        "id": "tf_antecedentes_familiares",
                         "label": "Familiares",
                         "tipo": "textarea"
                     }
@@ -879,35 +879,35 @@
                 ]
             },
             {
-                "titulo": "Antecedentes - Terapia Respiratoria",
+                "titulo": "antecedentesecedentes - Terapia Respiratoria",
                 "campos": [
                     {
-                        "id": "tr_ant_personales",
+                        "id": "tr_antecedentes_personales",
                         "label": "Personales",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tr_ant_farmacologicos",
+                        "id": "tr_antecedentes_farmacologicos",
                         "label": "Farmacológicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tr_ant_quirurgicos",
+                        "id": "tr_antecedentes_quirurgicos",
                         "label": "Quirúrgicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tr_ant_hospitalizacion",
+                        "id": "tr_antecedentes_hospitalizacion",
                         "label": "Hospitalización",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tr_ant_alergicos",
+                        "id": "tr_antecedentes_alergicos",
                         "label": "Alérgicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "tr_ant_tabaco",
+                        "id": "tr_antecedentes_tabaco",
                         "label": "Consumo de tabaco/cigarrillo",
                         "tipo": "select",
                         "opciones": [
@@ -916,7 +916,7 @@
                         ]
                     },
                     {
-                        "id": "tr_ant_alcohol",
+                        "id": "tr_antecedentes_alcohol",
                         "label": "Consumo de alcohol",
                         "tipo": "select",
                         "opciones": [
@@ -926,7 +926,7 @@
                         ]
                     },
                     {
-                        "id": "tr_ant_actividad_fisica",
+                        "id": "tr_antecedentes_actividad_fisica",
                         "label": "Actividad física",
                         "tipo": "select",
                         "opciones": [
@@ -935,7 +935,7 @@
                         ]
                     },
                     {
-                        "id": "tr_ant_familiares",
+                        "id": "tr_antecedentes_familiares",
                         "label": "Familiares",
                         "tipo": "textarea"
                     }
@@ -1024,17 +1024,17 @@
                 "titulo": "Anamnesis - Psicología",
                 "campos": [
                     {
-                        "id": "psi_hora_inicial",
+                        "id": "hora_inicial",
                         "label": "Hora Inicial",
                         "tipo": "time"
                     },
                     {
-                        "id": "psi_nombre_paciente",
+                        "id": "nombre_paciente",
                         "label": "Nombre del paciente",
                         "tipo": "text"
                     },
                     {
-                        "id": "psi_tipo_identificacion",
+                        "id": "tipo_identificacion",
                         "label": "Tipo de identificación",
                         "tipo": "select",
                         "opciones": [
@@ -1046,57 +1046,57 @@
                         ]
                     },
                     {
-                        "id": "psi_numero_identificacion",
+                        "id": "numero_identificacion",
                         "label": "Número de identificación",
                         "tipo": "number"
                     },
                     {
-                        "id": "psi_fecha_nacimiento",
+                        "id": "fecha_nacimiento",
                         "label": "Fecha de nacimiento",
                         "tipo": "date"
                     },
                     {
-                        "id": "psi_ocupacion",
+                        "id": "ocupacion",
                         "label": "Ocupación",
                         "tipo": "text"
                     },
                     {
-                        "id": "psi_motivo_consulta",
+                        "id": "motivo_consulta",
                         "label": "Motivo de consulta",
                         "tipo": "textarea"
                     }
                 ]
             },
             {
-                "titulo": "Antecedentes - Psicología",
+                "titulo": "antecedentesecedentes - Psicología",
                 "campos": [
                     {
-                        "id": "psi_lugar_procedencia",
+                        "id": "lugar_procedencia",
                         "label": "Lugar de procedencia",
                         "tipo": "text"
                     },
                     {
-                        "id": "psi_lugar_residencia",
+                        "id": "lugar_residencia",
                         "label": "Lugar de residencia",
                         "tipo": "text"
                     },
                     {
-                        "id": "psi_ant_psicologicos_personales",
+                        "id": "antecedentes_psicologicos_personales",
                         "label": "Psicológicos personales",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_ant_psicologicos_familiares",
+                        "id": "antecedentes_psicologicos_familiares",
                         "label": "Psicológicos familiares",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_ant_farmacologicos",
+                        "id": "antecedentes_farmacologicos",
                         "label": "Farmacológicos",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_ant_tabaco",
+                        "id": "antecedentes_tabaco",
                         "label": "Consumo de tabaco/cigarrillo",
                         "tipo": "select",
                         "opciones": [
@@ -1106,7 +1106,7 @@
                         ]
                     },
                     {
-                        "id": "psi_ant_alcohol",
+                        "id": "antecedentes_alcohol",
                         "label": "Consumo de alcohol",
                         "tipo": "select",
                         "opciones": [
@@ -1116,7 +1116,7 @@
                         ]
                     },
                     {
-                        "id": "psi_ant_actividad_fisica",
+                        "id": "antecedentes_actividad_fisica",
                         "label": "Actividad física",
                         "tipo": "select",
                         "opciones": [
@@ -1126,7 +1126,7 @@
                         ]
                     },
                     {
-                        "id": "psi_ant_spa",
+                        "id": "antecedentes_spa",
                         "label": "Consumo de spa",
                         "tipo": "select",
                         "opciones": [
@@ -1141,52 +1141,52 @@
                 "titulo": "Situaciones y Evaluación Clínica",
                 "campos": [
                     {
-                        "id": "psi_sit_personal",
+                        "id": "sit_personal",
                         "label": "Situaciones - Personal",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_sit_familiar",
+                        "id": "sit_familiar",
                         "label": "Situaciones - Familiar",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_sit_escolar",
+                        "id": "sit_escolar",
                         "label": "Situaciones - Escolar",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_sit_laboral",
+                        "id": "sit_laboral",
                         "label": "Situaciones - Laboral",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_observaciones_clinicas",
+                        "id": "observaciones_clinicas",
                         "label": "Observaciones clínicas",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_concepto",
+                        "id": "concepto",
                         "label": "Concepto psicológico",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_plan_accion",
+                        "id": "plan_accion",
                         "label": "Plan de acción",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_compromiso",
+                        "id": "compromiso",
                         "label": "Compromiso",
                         "tipo": "textarea"
                     },
                     {
-                        "id": "psi_num_sesiones",
+                        "id": "numero_sesiones",
                         "label": "Número de sesiones requeridas o sugeridas aproximadamente",
                         "tipo": "number"
                     },
                     {
-                        "id": "psi_hora_final",
+                        "id": "hora_final",
                         "label": "Hora final",
                         "tipo": "time"
                     }
