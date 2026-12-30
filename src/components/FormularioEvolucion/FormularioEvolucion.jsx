@@ -5,7 +5,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import SignatureCanvas from 'react-signature-canvas';
 import datosEvaluacion from './evaluacion.json';
 import datosEvolucion from './evolucion.json';
-import './formularioEvolucion.css';
+import './formularioevolucion.css';
 
 function obtenerHoraActual() {
     return new Date().toTimeString().slice(0, 5);
